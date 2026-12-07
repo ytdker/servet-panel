@@ -753,7 +753,7 @@ ETH tamamını sattım 425 dolar"></textarea>
 
 <details class="hist" id="sp-sozluk"><summary><span class="note">Kurallar ve açıklamalar</span></summary><dl class="gloss">
 <dt>Canlı plan (E+G)</dt><dd>Gerçek paraya geçince uygulanacak iki günlük kural. Şimdilik sadece kâğıt üzerinde; piyasa filtresi kapalıyken işlem açmaz.</dd>
-<dt>Gölge (C, F, H, K, L)</dt><dd>Kıyas için izlenen kurallar. K ve L 4 saatlik mumla çalışır. Gerçek emir yok.</dd>
+<dt>Gölge (C, F, H, K, L)</dt><dd>Kıyas için izlenen kurallar. K ve L 4 saatlik mumla çalışır, doğrulanmamış (PBO/DSR testi yok). Gerçek emir yok.</dd>
 <dt>Emekli</dt><dd>Bırakılan kurallar (Ana, A, B, D, I, J). Yeni işlem açmaz; sonuçları arşivde.</dd>
 <dt>Piyasa filtresi</dt><dd>XU100, 200 günlük ortalamasının (EMA200) üstündeyse açık. Kapalıyken E ve G yeni alım yapmaz.</dd>
 <dt>R</dt><dd>İşlem başına riske edilen tutar. +1R riske ettiğin kadar kazanç, −1R o kadar kayıp.</dd>
@@ -1619,7 +1619,7 @@ render();start();
     ab: "Şu an açık kâğıt işlem sayısı. Yanındaki +1: sinyal oluştu, alım bekliyor. İşlemler versiyonun altında tek tek yazılı.",
     versiyon: "Kuralın harfi. Dokununca ne yaptığı ve geçmiş test sonucu çıkar.",
     kapanan_v: "Sonuçlanmış (stop, hedef, süre ya da çıkış) kâğıt işlem sayısı. Bir kural hakkında konuşmak için en az 30 gerekir; sağlam karar için ~80.",
-    golge_k: "Gölge: kıyas için kâğıt üzerinde izlenen kural. Gerçek emir yok, canlı plana dahil değil. K ve L 4 saatlik mumla çalışır.",
+    golge_k: "Gölge: kıyas için kâğıt üzerinde izlenen kural. Gerçek emir yok, canlı plana dahil değil. K ve L 4 saatlik mumla çalışır; aşırı uyum testi (PBO/DSR) yapılmadı, sonuçları doğrulanmamış.",
     acik_k: "Kâğıt üzerinde şu an açık ya da alım bekleyen işlemler, bütün aktif kurallardan. Canlı = E+G; gölge = sadece kıyas için. Gerçek emir yok.",
     acik_kpi: "Kâğıt üzerinde açık işlem sayısı: canlı plan (E+G) ve gölgeler ayrı. Liste hemen aşağıda.",
     n_sinyal: "O gün oluşan sinyaller. Koyu yazılan hisse canlı planın (E+G) sinyalidir. Gri kutudakiler gölge ya da emekli kuralların sinyalidir, gerçek değil: KRGYO·L = KRGYO hissesinde gölge L sinyali. Sağdaki \"sinyale en yakın\" ise o gün sinyal OLMAYAN ama şartların çoğunu sağlayan hissedir; ikisi farklı şeyler.",
