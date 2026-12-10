@@ -184,7 +184,6 @@ body.cmp header:not(.sp-head) .hd .btn{padding:6px 12px;font-size:13px}
 #sp-curve .ck div{background:var(--surface-2);border-radius:10px;padding:8px;text-align:center;cursor:help;min-width:0}
 #sp-curve .ck b{display:block;font:700 15px var(--f-mono)}#sp-curve .ck span{font:500 10.5px var(--f-body);color:var(--ink-3)}
 @media (max-width:480px){#sp-curve .ck{gap:5px}#sp-curve .ck div{padding:7px 3px}#sp-curve .ck b{font-size:13px}#sp-curve .ck span{font-size:9.5px}}
-#ss-btn.spin svg{animation:rsp 1.2s linear infinite}
 @media (max-width:380px){.h-act .pxbtn{font-size:0;gap:0;padding:7px 9px}.h-act .pxbtn span{font-size:0}.h-act .pxbtn svg{width:15px;height:15px}}
 .rfbtn.spin svg{animation:rsp 1s linear infinite}.rfbtn:disabled{opacity:1;cursor:default}
 @media (max-width:370px){.brandbar .in{gap:6px}.switch button{padding:7px 9px;font-size:12px}.chat,.srcbtn{width:30px;height:30px}.chat svg,.srcbtn svg{width:15px;height:15px}}
@@ -623,7 +622,7 @@ ASELS 100 lot 151,40 aldım (sistem)
 1000 dolar yatırdım
 2 gram altın 4.300 TL
 ETH tamamını sattım 425 dolar"></textarea>
-    <div class="row" style="margin-top:8px"><button class="btn ghost" type="button" id="ss-btn" hidden><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" style="width:16px;height:16px;vertical-align:-3px;margin-right:6px"><rect x="3" y="6" width="18" height="14" rx="3" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="13" r="3.5" stroke="currentColor" stroke-width="2"/><path d="M8 6l1.5-2h5L16 6" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Ekran görüntüsü</button><input type="file" id="ss-file" accept="image/*" multiple hidden><button class="btn ghost" type="button" id="hizli-coz">Çöz</button><button class="btn" type="button" id="hizli-kaydet" hidden>Kaydet</button><span class="msg" id="hizli-msg"></span></div>
+    <div class="row" style="margin-top:8px"><button class="btn ghost" type="button" id="hizli-coz">Çöz</button><button class="btn" type="button" id="hizli-kaydet" hidden>Kaydet</button><span class="msg" id="hizli-msg"></span></div>
     <div id="hizli-onizleme" class="tbl" style="margin-top:8px"></div>
     <div class="hint" style="margin-top:8px">Alım hesabın nakdinden düşer, satış nakde eklenir; nakit yetmezse önizleme sorar. Altın, gümüş, platin ve TTA İşCep'ten TL ile. Anlaşılmayan satır not olarak bekler. Maliyet için: <code>TSLA maliyet 410 usd</code>; TL'de tarihle: <code>LINK maliyet 6,74 tl 12.05.2026</code>. <a href="#" id="form-ac">Ayrıntılı form</a></div>
   </div>
@@ -753,7 +752,7 @@ ETH tamamını sattım 425 dolar"></textarea>
 
 <details class="hist" id="sp-sozluk"><summary><span class="note">Kurallar ve açıklamalar</span></summary><dl class="gloss">
 <dt>Canlı plan (E+G)</dt><dd>Gerçek paraya geçince uygulanacak iki günlük kural. Şimdilik sadece kâğıt üzerinde; piyasa filtresi kapalıyken işlem açmaz.</dd>
-<dt>Gölge (C, F, H, K, L)</dt><dd>Kıyas için izlenen kurallar. K ve L 4 saatlik mumla çalışır, doğrulanmamış (PBO/DSR testi yok). Gerçek emir yok.</dd>
+<dt>Gölge (C, F, H, K, L)</dt><dd>Kıyas için izlenen kurallar; doğrulanmamış (PBO/DSR testi yok). K ve L 4 saatlik mumla çalışır. Gerçek emir yok.</dd>
 <dt>Emekli</dt><dd>Bırakılan kurallar (Ana, A, B, D, I, J). Yeni işlem açmaz; sonuçları arşivde.</dd>
 <dt>Piyasa filtresi</dt><dd>XU100, 200 günlük ortalamasının (EMA200) üstündeyse açık. Kapalıyken E ve G yeni alım yapmaz.</dd>
 <dt>R</dt><dd>İşlem başına riske edilen tutar. +1R riske ettiğin kadar kazanç, −1R o kadar kayıp.</dd>
@@ -1523,11 +1522,6 @@ render();start();
   }
   btns.forEach(b=>b.addEventListener('click',()=>go(b.dataset.view,true)));
   document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-go]');if(a){e.preventDefault();go(a.dataset.go,true)}});
-  // Claude'a dönüş: önce uygulamayı aç (claude://), uygulama yoksa web
-  document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-app]');if(!a)return;e.preventDefault();
-    let left=false;const mark=()=>{left=true};addEventListener('blur',mark,{once:true});document.addEventListener('visibilitychange',mark,{once:true});
-    try{window.top.location.href=a.dataset.app}catch(_){try{location.href=a.dataset.app}catch(__){}}
-    setTimeout(()=>{if(!left&&!document.hidden)window.open(a.href,'_blank','noopener')},1400)});
   addEventListener('resize',()=>moveInd(btns.find(b=>b.getAttribute('aria-selected')==='true')));
   // parmakla sağa/sola kaydırınca modül değiştir
   const ORD=['servet','sapan'];let sx=0,sy=0,st=0,act=false,lock=null;
@@ -1578,7 +1572,7 @@ render();start();
     canli: "Canlı plan: gerçek paraya geçince uygulanacak stratejiler E ve G. Diğerleri sadece karşılaştırma için kâğıt üzerinde izleniyor.",
     filtre: "Piyasa filtresi: BIST 100 endeksi 200 günlük ortalamasının (EMA200) üstündeyse 'açık', altındaysa 'kapalı'. Kapalıyken yeni alım yapılmaz; düşen piyasada zarar etmemek için.",
     golge: "Canlı plan (E+G) dışındaki kuralların (gölge C, F, H, K, L) bugünkü sinyalleri. Sadece kıyas için kâğıt üzerinde izlenir; gerçek alım yapılmaz. Etikete dokununca detayı çıkar.",
-    mynet: "Bugünkü veri Mynet'ten geldi. Laptop açıldığında akşam TradingView ile karşılaştırılıp gerekirse düzeltilecek.",
+    mynet: "Bugünkü veri Mynet'ten geldi (eski kayıt). Bugün bütün mumlar TradingView'dan gelir.",
     yarin: "Yarın sabah borsa açılışında alınacak (AL) ya da satılacak (SAT) hisseler. Sadece canlı plan (E ve G) gösterilir.",
     al: "AL: yarın açılışta alınır. Sıra numarası öncelik sırası: aynı gün birden fazla sinyal varsa 52 haftalık zirvesine en yakın olan önce alınır. Stop: fiyat bu seviyenin altına inerse zararı kesmek için satılır.",
     sat: "SAT: çıkış kuralı tetiklendi (stop ya da kapanış 20 günün en düşüğünün altına indi). Yanındaki R, işlemin sonucu.",
@@ -1619,7 +1613,7 @@ render();start();
     ab: "Şu an açık kâğıt işlem sayısı. Yanındaki +1: sinyal oluştu, alım bekliyor. İşlemler versiyonun altında tek tek yazılı.",
     versiyon: "Kuralın harfi. Dokununca ne yaptığı ve geçmiş test sonucu çıkar.",
     kapanan_v: "Sonuçlanmış (stop, hedef, süre ya da çıkış) kâğıt işlem sayısı. Bir kural hakkında konuşmak için en az 30 gerekir; sağlam karar için ~80.",
-    golge_k: "Gölge: kıyas için kâğıt üzerinde izlenen kural. Gerçek emir yok, canlı plana dahil değil. K ve L 4 saatlik mumla çalışır; aşırı uyum testi (PBO/DSR) yapılmadı, sonuçları doğrulanmamış.",
+    golge_k: "Gölge: kıyas için kâğıt üzerinde izlenen kural. Gerçek emir yok, canlı plana dahil değil. Aşırı uyum testi (PBO/DSR) yapılmadı, sonuçları doğrulanmamış. K ve L 4 saatlik mumla çalışır.",
     acik_k: "Kâğıt üzerinde şu an açık ya da alım bekleyen işlemler, bütün aktif kurallardan. Canlı = E+G; gölge = sadece kıyas için. Gerçek emir yok.",
     acik_kpi: "Kâğıt üzerinde açık işlem sayısı: canlı plan (E+G) ve gölgeler ayrı. Liste hemen aşağıda.",
     n_sinyal: "O gün oluşan sinyaller. Koyu yazılan hisse canlı planın (E+G) sinyalidir. Gri kutudakiler gölge ya da emekli kuralların sinyalidir, gerçek değil: KRGYO·L = KRGYO hissesinde gölge L sinyali. Sağdaki \"sinyale en yakın\" ise o gün sinyal OLMAYAN ama şartların çoğunu sağlayan hissedir; ikisi farklı şeyler.",
@@ -1928,7 +1922,7 @@ render();start();
   bar.insertBefore(rf,btn);
   const ov=document.createElement('div');ov.id='src-ov';const sh=document.createElement('div');sh.id='src-sh';sh.setAttribute('role','dialog');sh.setAttribute('aria-label','Veri kaynakları');
   document.body.append(ov,sh);
-  const LG={investing:['IN','#e2621b'],bigpara:['BP','#d11f2f'],tcmb:['MB','#1f4e8c'],coindesk:['CD','#0a0a0a'],stockanalysis:['SA','#2563eb'],mynet:['MY','#0b7a3e'],tradingview:['TV','#131722'],sen:['SEN','#8a6d3b'],claude:['AI','#c96442']};
+  const LG={investing:['IN','#e2621b'],bigpara:['BP','#d11f2f'],tcmb:['MB','#1f4e8c'],coindesk:['CD','#0a0a0a'],stockanalysis:['SA','#2563eb'],mynet:['MY','#0b7a3e'],tradingview:['TV','#131722'],sen:['SEN','#8a6d3b'],github:['GH','#24292f']};
   const istToday=window.__today;
     const days=(a,b)=>Math.round((new Date(b+'T12:00:00Z')-new Date(a+'T12:00:00Z'))/864e5);
   const ddmm=t=>t?t.slice(8,10)+'.'+t.slice(5,7):'—';
@@ -1965,9 +1959,9 @@ render();start();
         {s:'sen',ad:'Adet, maliyet, işlemler',k:'Senin girdiğin',t:null,fixed:'elle',tip:'Ne kadar varlığın olduğu ve alış maliyetleri senin yazdıklarından gelir. Kimse otomatik değiştirmez; Cuma değerlendirmesi sadece \"gelen\" satırlarını işler.'}
       ]],
       ['Sapan',[
-        {s:'tradingview',ad:'Günlük mumlar (142 hisse)',k:'TradingView · her akşam 19:15',t:sp.tarih,kind:'mkt',tip:'Her işlem günü 19:15’te bulut görevi bütün hisselerin günlük mumunu TradingView’dan birkaç saniyede çeker. Laptop gerekmez.'},
+        {s:'tradingview',ad:'Günlük mumlar (BIST)',k:'TradingView · her akşam 19:15',t:sp.tarih,kind:'mkt',tip:'Her işlem günü 19:15’te bulut görevi bütün hisselerin günlük mumunu TradingView’dan birkaç saniyede çeker. Bilgisayar gerekmez.'},
         {s:'tradingview',ad:'Hisse havuzu (likit ilk 100)',k:'TradingView · her akşam',t:sp.tarih,kind:'mkt',tip:'TradingView taramasıyla 30 günlük ortalama hacmi en yüksek 100 BIST hissesi her akşam güncellenir; yeni girenlerin geçmişi otomatik eklenir.'},
-        {s:'claude',ad:'Tarama & sinyaller',k:'Claude · bulut',t:sp.tarih,kind:'mkt',tip:'Kurallar (E, G ve gölgeler) bu veriye bulutta uygulanır; sonuç Sapan sekmesine ve bildirime gelir. Gerçek emir verilmez.'},
+        {s:'github',ad:'Tarama & sinyaller',k:'GitHub Actions · bulut',t:sp.tarih,kind:'mkt',tip:'Kurallar (E, G ve gölgeler) bu veriye bulutta uygulanır; sonuç Sapan sekmesine ve bildirime gelir. Gerçek emir verilmez.'},
         ...gece()
       ]]
     ];
@@ -1982,7 +1976,7 @@ render();start();
       else if(r.fixed){cls='n';lbl='<b>'+r.fixed+'</b>'}else{let d;[cls,d]=age(r.t,r.kind);const alt=d==='Bugün'&&r.ts&&r.ts.slice(0,10)>=new Date(Date.now()-864e5).toISOString().slice(0,10)?hhmm(r.ts):d==='yok'?'':r.kind==='crypto'?'':'kapanış';lbl='<b>'+d+'</b>'+(alt?'<small>'+alt+'</small>':'');if(cls==='b'||(cls==='w'&&worst!=='b'))worst=cls==='n'?worst:cls}
       return `<div class="srow${cls==='ld'?' busy':''}" data-tip="${r.tip.replace(/"/g,'&quot;')}"><span class="lg" style="background:${col}">${ab}</span><span class="w"><b>${r.ad}</b><span><em>${r.k}</em></span></span><span class="age ${cls}">${lbl}</span></div>`}).join('')).join('');
     sh.innerHTML=`<div class="grab"></div><div class="top"><h3>Veri kaynakları</h3><button class="x" type="button" aria-label="Kapat">✕</button></div>
-      <button class="rall" type="button"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Hepsini yeniden çek</span></button><div class="rnote"></div><div class="flow"><div class="n" data-tip="Ana kaynak TradingView (misafir erişim). TTA fonu için fon sitesi. Kur ikinci bir sağlayıcıyla (SAXO) karşılaştırılır."><b>TV</b>ana kaynak</div><span class="ar">→</span><div class="n" data-tip="Claude bulutta veriyi çeker, tarih kontrolü yapar, eski ya da tutarsız veriyi yazmaz."><b>Claude</b>kontrol</div><span class="ar">→</span><div class="n" data-tip="Bu panel. Yeşil = güncel, sarı = 1–2 gün eski, kırmızı = daha eski."><b>Panel</b>sen</div></div><div class="alg"><span class="alg-t">Sağdaki kutu: verinin <b>günü</b>, altında <b>saati</b> (kapanış = o günün kapanış fiyatı)</span><span><i></i>güncel</span><span><i class="w"></i>1 gün eski</span><span><i class="b"></i>daha eski</span></div>${html}`;
+      <button class="rall" type="button"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Hepsini yeniden çek</span></button><div class="rnote"></div><div class="flow"><div class="n" data-tip="Ana kaynak TradingView (misafir erişim). TTA fonu için fon sitesi. Kur ikinci bir sağlayıcıyla (SAXO) karşılaştırılır."><b>TV</b>ana kaynak</div><span class="ar">→</span><div class="n" data-tip="GitHub Actions bulutta veriyi çeker, tarih kontrolü yapar, eski ya da tutarsız veriyi yazmaz."><b>GitHub</b>kontrol</div><span class="ar">→</span><div class="n" data-tip="Bu panel. Yeşil = güncel, sarı = 1–2 gün eski, kırmızı = daha eski."><b>Panel</b>sen</div></div><div class="alg"><span class="alg-t">Sağdaki kutu: verinin <b>günü</b>, altında <b>saati</b> (kapanış = o günün kapanış fiyatı)</span><span><i></i>güncel</span><span><i class="w"></i>1 gün eski</span><span><i class="b"></i>daha eski</span></div>${html}`;
     sh.querySelector('.x').onclick=close;
     const rb=sh.querySelector('.rall'),rn=sh.querySelector('.rnote'),G=(window.__SV&&window.__SV().gun)||{};
     const busy=window.__busy();
@@ -2097,7 +2091,7 @@ render();start();
 })();
 </script>
 <script>
-// ===== Geliştirmeler: geçmiş grafiği, bugünkü değişim, ince şerit, uyarılar, mini trend, $/% , iki kaynak, Sapan eğrisi, ekran görüntüsü =====
+// ===== Geliştirmeler: geçmiş grafiği, bugünkü değişim, ince şerit, uyarılar, mini trend, $/% , iki kaynak, Sapan eğrisi =====
 (function(){
   const $=s=>document.querySelector(s);
   const GH={};let dbh=null,mode='usd',per='1a';try{mode=localStorage.getItem('sv-mode')||'usd';per=localStorage.getItem('sv-per')||'1a'}catch(e){}
@@ -2299,28 +2293,6 @@ render();start();
 })();
 </script>
 
-<script>
-// 5 · ekran görüntüsünden işlem: görüntüyü Claude okur, satırları kutuya yazar, sen Çöz → Kaydet
-(function(){
-  const btn=document.getElementById('ss-btn'),inp=document.getElementById('ss-file'),msg=document.getElementById('hizli-msg'),ta=document.getElementById('hizli');if(!btn)return;
-  let sample=null;(async()=>{try{sample=await window.claude.use('sample');const lim=sample?await sample.limits().catch(()=>null):null;btn.hidden=!(lim&&lim.images);if(lim&&lim.images)inp.accept=lim.images.mediaTypes.join(',')}catch(e){btn.hidden=true}})();
-  btn.addEventListener('click',()=>inp.click());
-  inp.addEventListener('change',async()=>{const fs=[...inp.files];inp.value='';if(!fs.length||!sample)return;btn.disabled=true;btn.classList.add('spin');msg.textContent='Ekran görüntüsü okunuyor…';
-    const P=`Bu, bir yatırım uygulamasının (Midas, İş Bankası İşCep, borsa ya da kripto uygulaması) ekran görüntüsü. İçindeki GERÇEKLEŞMİŞ alım/satım işlemlerini ve para yatırma/çekmeleri çıkar. Bekleyen ya da iptal edilen emirleri ALMA.
-Her işlemi tek satır, Türkçe, şu kalıplarla yaz (başka hiçbir şey yazma, açıklama yok):
-<SEMBOL> <adet> lot <birim fiyat> aldım   (BIST hissesi, TL)
-<SEMBOL> <adet> adet <birim fiyat> dolar aldım   (ABD hissesi/ETF, kripto)
-<SEMBOL> <adet> adet <birim fiyat> dolar sattım
-<gram> gram altın <gram fiyatı> TL   (altın alımı; gram başına fiyat)
-<tutar> dolar yatırdım   /   <tutar> TL yatırdım
-Sayıları Türkçe biçimle yaz (ondalık virgül). Tarih görünüyorsa satır sonuna (GG.AA.YYYY) ekle. Hiç gerçekleşmiş işlem yoksa sadece YOK yaz.`;
-    try{const {text}=await sample(P,{images:fs.slice(0,4),modelTier:'default',cache:false,onText:({text})=>{msg.textContent='Okunuyor… '+text.split('\n').filter(Boolean).length+' satır'}});
-      const t=text.trim();if(!t||/^YOK\b/i.test(t)){msg.textContent='Görüntüde gerçekleşmiş işlem bulamadım.';return}
-      ta.value=(ta.value.trim()?ta.value.trim()+'\n':'')+t;document.getElementById('hizli-coz').click();msg.textContent='Okundu: satırları kontrol et, doğruysa Kaydet.'}
-    catch(e){msg.textContent=e&&e.code==='not_granted'?'Claude\'a görüntü gönderme izni verilmedi.':e&&e.code==='rate_limited'?'Şu an çok istek var, biraz sonra dene.':e&&e.code==='image_rejected'?'Bu dosya okunamadı; PNG ya da JPG dene.':'Okunamadı, tekrar dene.'}
-    finally{btn.disabled=false;btn.classList.remove('spin')}});
-})();
-</script>
 <style>
 /* Dolar mı TL mi? kartı */
 #dtl{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}#dtl>*{min-width:0}
@@ -2477,17 +2449,18 @@ Sayıları Türkçe biçimle yaz (ondalık virgül). Tarih görünüyorsa satır
 #gorev .gnote{font:500 12px var(--f-body);color:var(--ink-3);margin-top:8px}
 </style>
 <script>
-// Otomatik görevler: ne yapar, en son ne zaman çalıştı, sıradaki ne zaman. Canlı bilgi Claude Code Remote list_triggers'tan (token harcamaz).
+// Automatic jobs: what each does, when it last ran, when it runs next. Live data: GitHub Actions runs, through ghdb.js
+// (its list_triggers shim keeps the old task ids as keys, so the ids below name the workflows).
 (()=>{
   const G=[
     {id:'trig_01YMmufzqfp8CMw81nXANimy',is:'aksam',ad:'Akşam: Sapan + Servet',ne:'Her akşamın tek işi; sonunda tek rapor gelir.',plan:'Her gün 19:15',ic:'ay',
-     adim:['Hafta içi: 142 hissenin günlük mumunu TradingView\'dan çeker, son 15 günü yeniden doğrular','Likit ilk 100\'e yeni gireni havuza ekler','E/G ve gölge K/L kurallarını tarar, kâğıt işlemleri günceller, günlük raporu yazar','Her gün: bütün fiyatlar, kur, faiz, geçmiş (yenile.js)','Uyarıları hesaplar: sert düşüş, eski fiyat, dağılım sapması (uyari.js)','Cuma: haftalık özet kartı ve bulut yedeği (Sapan deposu)','Sana tek mesaj; sinyal ya da yeni uyarı varsa telefona bildirim']},
+     adim:['Hafta içi: bütün BIST hisselerinin günlük mumunu TradingView\'dan çeker, son 15 günü yeniden doğrular','Likit ilk 100\'e yeni gireni havuza ekler','E/G ve gölge kurallarını tarar, kâğıt işlemleri günceller, günlük raporu yazar','Her gün: bütün fiyatlar, kur, faiz, geçmiş (yenile.js)','Uyarıları hesaplar: sert düşüş, eski fiyat, dağılım sapması (uyari.js)','Cuma: haftalık özet kartı','Telegram\'a tek mesaj; sinyal ya da yeni uyarı varsa bildirim']},
     {id:'trig_01N6BEtAYLzuXZ3JoMZDQ26e',is:'gece',ad:'Gece dönüş kontrolü',ne:'Altın, gümüş, platin ve dönüş alarmlarına günlük mum kapanınca bakar.',plan:'Her gece 03:20',ic:'gc',
-     adim:['Altın, gümüş, platin ve panelden eklediğin alarmların günlük mumlarını TradingView\'dan çeker (gece.js)','Dönüş kuralına bakar; sonucu Sapan sayfasındaki dönüş kartlarına yazar','Dönüş olduysa telefona bildirim; olmadıysa sessiz']},
+     adim:['Altın, gümüş, platin ve panelden eklediğin alarmların günlük mumlarını TradingView\'dan çeker (gece.js)','Dönüş kuralına bakar; sonucu Sapan sayfasındaki dönüş kartlarına yazar','Dönüş olduysa Telegram bildirimi; olmadıysa sessiz']},
     {id:'trig_015iHE3zbB854bijEoieuGMG',is:'fiyat',ad:'Fiyat güncelle (↻)',ne:'Sadece sen ↻ tuşuna basınca çalışır.',plan:'Elle',ic:'rf',
-     adim:['TradingView\'dan bütün varlık fiyatları, USD/TL, EUR/USD, altın-gümüş-platin, TLREF/SOFR','Kur ve altını ikinci bir sağlayıcıyla karşılaştırır','TTA fonu fon sitesinden','Yaklaşık 1 dakika; bildirim göndermez']},
-    {id:'trig_01GDu2tPNunUG5WSJ9SdzsCs',is:'yedek',ad:'Masaüstü yedek',ne:'Bilgisayardaki sapan klasörüne haftalık yedek.',plan:'Cuma 22:13 · laptop açıksa',ic:'yd',
-     adim:['Panel sayfası, bütün veritabanı ve görev metinleri','yedek\\sapan_yedek_<tarih>.zip olarak masaüstüne','Laptop kapalıysa atlar; bulut yedeği her Cuma akşam işinde ayrıca alınır','Son yedek tarihi ayarlar/yedek’ten; 8 günü geçerse sarı']}
+     adim:['TradingView\'dan bütün varlık fiyatları, USD/TL, EUR/USD, altın-gümüş-platin, TLREF/SOFR','Kur ve altını ikinci bir sağlayıcıyla karşılaştırır','TTA fonu TradingView\'da yok; fiyatı senin girdiğin kalır','1–2 dakika; bildirim göndermez']},
+    {id:'trig_01GDu2tPNunUG5WSJ9SdzsCs',is:'yedek',ad:'Haftalık yedek',ne:'Bütün veri zaten git geçmişinde; Cuma ayrıca tarihli kopya.',plan:'Cuma 22:13',ic:'yd',
+     adim:['Her değişiklik GitHub\'da git geçmişine yazılır','Cuma 22:13: tarihli etiket (yedek-<tarih>) ve indirilebilir arşiv (90 gün)','Laptop kopyası: Görev Zamanlayıcı git pull ile alır','Son yedek tarihi ayarlar/yedek’ten; 8 günü geçerse sarı']}
   ];
   const IC={ay:'<path d="M12 3v2M12 19v2M5 12H3M21 12h-2M6.3 6.3 4.9 4.9M19.1 19.1l-1.4-1.4M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/>',
     rf:'<path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
@@ -2500,11 +2473,11 @@ Sayıları Türkçe biçimle yaz (ondalık virgül). Tarih görünüyorsa satır
     const g=window.__istDate(d.getTime()),T=window.__today(),Y=window.__istDate(Date.now()-864e5),Ya=window.__istDate(Date.now()+864e5);
     const s=i.toISOString().slice(11,16);return (g===T?'Bugün':g===Y?'Dün':g===Ya?'Yarın':(+g.slice(8,10))+' '+AY[+g.slice(5,7)-1])+' '+s};
   // suspension first: a suspended task is also disabled, and 'Kapalı' would hide why (FE-11)
-  function rozet(g,t){if(!t)return['n','—','Bu görev Claude görev listesinde bulunamadı.'];
-    if(t.suspension_reason)return t.suspension_reason==='device_absent'?['w','Laptop bekleniyor','Görev askıda: laptop bağlı değil. Laptop açılıp Claude bağlanınca yeniden çalışır; o zamana kadar bu iş yapılmaz.']:['w','Askıda','Görev askıya alınmış ('+t.suspension_reason+'); kendiliğinden çalışmaz.'];
+  function rozet(g,t){if(!t)return['n','—','Bu iş GitHub iş listesinde bulunamadı.'];
+    if(t.suspension_reason)return['w','Askıda','Görev askıya alınmış ('+t.suspension_reason+'); kendiliğinden çalışmaz.'];
     if(!t.enabled)return['n','Kapalı','Görev kapalı; kendiliğinden çalışmaz.'];const r=t.last_run||{};
     if(r.status&&/RUNNING|PENDING|STARTED/.test(r.status))return['r','Çalışıyor','Görev şu an çalışıyor.'];
-    if(r.status&&/FAIL|ERROR/.test(r.status))return['b','Son çalışma hatalı','Son çalışma hata verdi; ayrıntısı Claude görev geçmişinde.'];
+    if(r.status&&/FAIL|ERROR/.test(r.status))return['b','Son çalışma hatalı','Son çalışma hata verdi; ayrıntısı GitHub › Actions sayfasında.'];
     return['','Hazır','Son çalışma sorunsuz; sıradaki saatte yine çalışır.']}
   // ---- health (WP-05 item 2, contract 1): saglik/<job> against the expected window of each job
   const PEN={aksam:[19,15,'her gün 19:15'],gece:[3,20,'her gece 03:20']},RANK={b:4,w:3,r:2,'':1,n:0};
@@ -2513,7 +2486,6 @@ Sayıları Türkçe biçimle yaz (ondalık virgül). Tarih görünüyorsa satır
     if(!p.length&&k.istenen)p.push(`${k.gelen}/${k.istenen} sembol`);const e=k.eksik||[];return p.join(' · ')+(e.length?` (${e.slice(0,3).map(x=>String(x).split(' ')[0]).join(', ')}${e.length>3?' +'+(e.length-3):''} yok)`:'')}
   const DTR={tamam:'tamam',kismi:'kısmi',hata:'hata',atlandi:'atlandı'};
   const gun=x=>Math.floor((Date.parse(window.__today()+'T12:00:00Z')-Date.parse(String(x).slice(0,10)+'T12:00:00Z'))/864e5);
-  function yedekSon(){if(!YD)return null;return [YD.bulut_son,YD.masaustu_son].filter(Boolean).sort().pop()||null}
   // P-04: without saglik/<job> (old paket) the job's health comes from the age of what it writes:
   // evening = sapan/ozet.tarih (missed BIST evenings), night = newest of sapan/alarm.ts and sapan/metal.ts (hours)
   const YAS={};const dmy=t=>t?String(t).slice(8,10)+'.'+String(t).slice(5,7):'—';
@@ -2528,11 +2500,9 @@ Sayıları Türkçe biçimle yaz (ondalık virgül). Tarih görünüyorsa satır
     return null}
   // [class, label, tip, short text for the row]; class 'n' = no record yet (neutral grey, never red)
   function saglik(is){
-    if(is==='yedek'){const t=yedekSon();if(!t)return['n','henüz kayıt yok','Yedek kaydı (ayarlar/yedek) henüz yok. İlk bulut yedeği Cuma akşamı alınır.','henüz kayıt yok'];
-      // cloud and desktop copies are judged apart (UX P0): a missing desktop copy is never hidden behind a fresh cloud date
-      const gb=YD.bulut_son?gun(YD.bulut_son):null,gm=YD.masaustu_son?gun(YD.masaustu_son):null,cb=gb==null?'w':gb<=8?'':gb<=16?'w':'b',cm=gm==null?'w':gm<=8?'':gm<=16?'w':'b',c=RANK[cb]>=RANK[cm]?cb:cm,kb=YD.boyut?' · '+Math.round(YD.boyut/1024)+' KB':'',ad=YD.adet?' · '+YD.adet+' kayıt':'';
-      const gt=x=>x==null?'hiç alınmadı':x<=0?'bugün':x+' gün önce';
-      return[c,cm&&gm==null?'Masaüstü kopyası yok':c?'Yedek eski':'Yedek tamam',`Bulut: ${YD.bulut_son?zaman(YD.bulut_son).replace(/ \d\d:\d\d$/,''):'yok'}${ad}${kb} · masaüstü: ${YD.masaustu_son?zaman(YD.masaustu_son).replace(/ \d\d:\d\d$/,''):'hiç alınmadı (laptop Cuma 22:13\'te açık olmalı)'}. Beklenen: en az 8 günde bir.`,gt(gb),{cb,cm,bt:gt(gb)+(YD.adet?' · '+YD.adet+' kayıt':''),mt:gt(gm)}]}
+    if(is==='yedek'){const t=YD&&YD.bulut_son;if(!t)return['n','henüz kayıt yok','Yedek kaydı (ayarlar/yedek) henüz yok. İlk yedek Cuma 22:13\'te alınır.','henüz kayıt yok'];
+      const gb=gun(t),c=gb<=8?'':gb<=16?'w':'b',kb=YD.boyut?' · '+Math.round(YD.boyut/1024)+' KB':'',ad=YD.adet?' · '+YD.adet+' kayıt':'',gt=gb<=0?'bugün':gb+' gün önce';
+      return[c,c?'Yedek eski':'Yedek tamam',`Son yedek: ${zaman(t).replace(/ \d\d:\d\d$/,'')}${ad}${kb}. Beklenen: en az 8 günde bir.`,gt,{cb:c,bt:gt+ad}]}
     if(SG===null)return['n','…','Sağlık kaydı yükleniyor.','…'];
     const H=SG[is];if(!H)return yasSaglik(is)||['n','henüz kayıt yok','Bu görev henüz sağlık kaydı (saglik/'+is+') yazmadı; yeni paket yayınlanınca ilk çalışmadan sonra dolar.','henüz kayıt yok'];
     const vm=H.veri?[['bist_mum','BIST'],['metal_mum','metal'],['abd_mum','ABD'],['kripto_mum','kripto']].filter(([k])=>H.veri[k]).map(([k,a])=>a+' '+dmy(H.veri[k])).join(' · '):'';
@@ -2545,7 +2515,7 @@ Sayıları Türkçe biçimle yaz (ondalık virgül). Tarih görünüyorsa satır
     return[c,lbl,oz+'. Beklenen: '+pl+' + 3 sa'+(kac?'; '+kac+' pencere kaçtı.':'.'),zaman(H.bitti||H.basladi)+' · '+(DTR[H.durum]||''),{kac,kd,durum:H.durum}]}
   function rozetSon(g,t){const r=L?rozet(g,t):['n','…','Görev bilgisi yükleniyor.'];const h=g.is?saglik(g.is):null;
     if(!h||h[0]==='n'||h[0]==='i')return r;if(RANK[h[0]]>RANK[r[0]])return[h[0],h[1],h[2]+' '+r[2]];return[r[0],r[1],r[2]+' '+h[2]]}
-  function genel(t){return{id:t.id,ad:t.name||('Görev '+String(t.id).slice(-6)),ne:'Panelin tanımadığı bir görev (Claude görev listesinde).',plan:t.cron_expression?'Plan: '+t.cron_expression.replace(/^CRON_TZ=\S+\s+/,''):'Elle',ic:'rf',adim:['Ne yaptığı Claude görev listesinde yazıyor; panel bu görevi tanımıyor.']}}
+  function genel(t){return{id:t.id,ad:t.name||('Görev '+String(t.id).slice(-6)),ne:'Panelin tanımadığı bir iş (GitHub iş listesinde).',plan:t.cron_expression?'Plan: '+t.cron_expression.replace(/^CRON_TZ=\S+\s+/,''):'Elle',ic:'rf',adim:['Ne yaptığı GitHub › Actions sayfasında yazıyor; panel bu işi tanımıyor.']}}
   // P-12: plan label and health window follow the live cron (e.g. 'CRON_TZ=UTC 12 22 * * *' → 01:12 Istanbul), not a fixed text
   function cronIst(c){const m=/^(?:CRON_TZ=(\S+)\s+)?(\d{1,2})\s+(\d{1,2})\s/.exec(String(c||''));if(!m)return null;let h=+m[3];const tz=m[1]||'UTC';
     if(tz==='UTC'||tz==='Etc/UTC')h=(h+3)%24;else if(tz!=='Europe/Istanbul')return null;return [h,+m[2]]}
@@ -2560,7 +2530,7 @@ Sayıları Türkçe biçimle yaz (ondalık virgül). Tarih görünüyorsa satır
       const sonDurum=t&&t.last_run&&t.last_run.status?(/SUCCEEDED/.test(t.last_run.status)?' ✓':/FAIL/.test(t.last_run.status)?' ✕':''):'';
       const sira=t&&t.enabled&&t.cron_expression?zaman(t.next_run_at):null;
       const Hs=g.is&&SG&&SG[g.is],sonS=son||(Hs&&(Hs.bitti||Hs.basladi)),x=h&&h[4];
-      const hz=!h?'':g.is==='yedek'&&x?`<span class="gh ${x.cb}" data-tip="${window.__esc(h[2])}">Bulut: <b>${window.__esc(x.bt)}</b></span><span class="gh ${x.cm}" data-tip="${window.__esc(h[2])}">Masaüstü: <b>${window.__esc(x.mt)}</b></span>`:`<span class="gh ${h[0]}" data-tip="${window.__esc(h[2])}">${g.is==='yedek'?'Son yedek':'Kayıt'}: <b>${window.__esc(h[3])}</b></span>`;
+      const hz=!h?'':g.is==='yedek'&&x?`<span class="gh ${x.cb}" data-tip="${window.__esc(h[2])}">Son yedek: <b>${window.__esc(x.bt)}</b></span>`:`<span class="gh ${h[0]}" data-tip="${window.__esc(h[2])}">${g.is==='yedek'?'Son yedek':'Kayıt'}: <b>${window.__esc(h[3])}</b></span>`;
       if(h&&(h[0]==='b'||h[0]==='w')&&(g.is==='aksam'||g.is==='gece'||(g.is==='yedek'&&x&&x.cb))){const AD={aksam:'Akşam görevi',gece:'Gece kontrolü',yedek:'Bulut yedeği'}[g.is];
         uy.push({c:h[0]==='b'?'bad':'warn',t:x&&x.kd&&x.kac===1&&x.durum!=='hata'?`${AD} ${x.kd} çalışmadı`:`${AD}: ${l}`,d:lt+' Ayrıntı: Özet › Otomatik görevler (sayfanın sonu).'})}
       return `<div class="gr${acik[g.id]?' open':''}" data-g="${window.__esc(g.id)}"><span class="gi"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true">${IC[g.ic]}</svg></span>

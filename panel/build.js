@@ -1,4 +1,4 @@
-// Builds the standalone panel (static PWA) from the unchanged artifact page:
+// Builds the standalone panel (static PWA) from panel/index.html (the page source; no text is patched at build time):
 //   node panel/build.js [--api https://api.github.com] [--out dist]
 // dist/index.html = doctype + head (charset, viewport, CSP, manifest, theme) + ghdb.js inline + the artifact page as the body.
 // dist/sw.js caches the page shell for offline start (data stays in ghdb.js's localStorage cache); dist/manifest.webmanifest and
@@ -9,18 +9,7 @@ const arg = (k, d) => { const i = process.argv.indexOf(k); return i >= 0 ? proce
 const API = arg('--api', 'https://api.github.com').replace(/\/$/, ''), OUT = path.resolve(arg('--out', path.join(__dirname, '..', 'dist')));
 if (!/^https:\/\/[\w.-]+$|^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(API)) { console.error('bad --api ' + API); process.exit(1); }
 
-// UI text that described the Claude setup. Each string must be found exactly once, so a changed page fails the build loudly.
-const METIN = [
-  ["k:'Claude · bulut'", "k:'GitHub · bulut'"],
-  ['data-tip="Claude bulutta veriyi çeker, tarih kontrolü yapar, eski ya da tutarsız veriyi yazmaz."><b>Claude</b>', 'data-tip="GitHub Actions bulutta veriyi çeker, tarih kontrolü yapar, eski ya da tutarsız veriyi yazmaz."><b>GitHub</b>'],
-  ["'Bu görev Claude görev listesinde bulunamadı.'", "'Bu görev GitHub Actions listesinde bulunamadı.'"],
-  ["'Son çalışma hata verdi; ayrıntısı Claude görev geçmişinde.'", "'Son çalışma hata verdi; ayrıntısı GitHub > Actions sayfasında.'"],
-  ["ad:'Masaüstü yedek',ne:'Bilgisayardaki sapan klasörüne haftalık yedek.',plan:'Cuma 22:13 · laptop açıksa'", "ad:'Haftalık yedek',ne:'Git geçmişi + haftalık arşiv; laptop git pull ile kopyalar.',plan:'Cuma 22:13'"],
-  ["adim:['Panel sayfası, bütün veritabanı ve görev metinleri','yedek\\\\sapan_yedek_<tarih>.zip olarak masaüstüne','Laptop kapalıysa atlar; bulut yedeği her Cuma akşam işinde ayrıca alınır','Son yedek tarihi ayarlar/yedek’ten; 8 günü geçerse sarı']",
-   "adim:['Her değişiklik zaten git geçmişinde (servet-veri deposu)','Cuma: yedek-<tarih> etiketi ve 90 gün indirilebilir arşiv','Laptop açılınca Görev Zamanlayıcı git pull ile kopyalar','Son yedek tarihi ayarlar/yedek’ten; 8 günü geçerse sarı']"]
-];
-let page = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
-for (const [a, b] of METIN) { const n = page.split(a).length - 1; if (n !== 1) throw new Error(`build: expected 1 match, found ${n}: ${a.slice(0, 60)}`); page = page.replace(a, () => b); }
+const page = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
 const adapter = fs.readFileSync(path.join(__dirname, 'ghdb.js'), 'utf8');
 if (/<\/script/i.test(adapter)) throw new Error('ghdb.js must not contain a closing script tag');
 const csp = [
