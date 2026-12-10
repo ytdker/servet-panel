@@ -149,11 +149,12 @@ body.cmp header:not(.sp-head) .hd .btn{padding:6px 12px;font-size:13px}
 .uc{font:600 12px var(--f-body);padding:5px 10px;border-radius:999px;background:var(--warn-soft,rgba(245,158,11,.14));color:var(--warn);cursor:help}
 .uc.bad{background:var(--bad-soft,rgba(239,68,68,.12));color:var(--bad)}
 .uc.gl{border:0;cursor:pointer;font:600 12px var(--f-body)}
-#gelen-box{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+#gelen-box{margin:0;padding:0}#gelen-panel{margin-bottom:14px}
 .nb{display:inline-flex;align-items:center;gap:1px;min-height:24px;padding:0 3px;margin-left:2px;font-size:13px;line-height:1;vertical-align:middle;cursor:pointer}.nb.nb[data-tip]{text-decoration:none}.nb small{font:700 10px var(--f-body);color:var(--ink-2)}
 .gl-tm{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.gl-tg{font-size:11px;padding:1px 6px}
 .gl-r{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line)}
 .gl-t{min-width:0;overflow-wrap:anywhere}.gl-b{display:flex;gap:6px;flex:none}
+.gl-r{flex-wrap:wrap}.gl-t{flex:1 1 210px}.gl-b{margin-left:auto}
 .qrow{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-top:6px;font-size:12.5px}
 .qrow label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
 .qrow input[type=checkbox]{width:16px;height:16px;accent-color:var(--accent);margin:0}
@@ -218,7 +219,7 @@ html,body{overscroll-behavior-y:contain}
 .ti{display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;margin:-5px -5px -5px 1px;color:var(--ink-2);font:600 9.5px var(--f-body);vertical-align:1px;text-transform:none;letter-spacing:0;flex:none;box-sizing:border-box}
 .ti::before{content:"i";display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;border:1px solid currentColor;box-sizing:border-box}
 .ti:hover{color:var(--ink)}
-#tipbox{position:fixed;z-index:99;display:none;max-width:300px;background:var(--ink);color:var(--surface);font:400 13px/1.5 var(--f-body);padding:10px 12px 8px;border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.28);white-space:normal;text-transform:none;letter-spacing:0;user-select:text;-webkit-user-select:text;cursor:text}
+#tipbox{box-sizing:border-box;position:fixed;z-index:99;display:none;max-width:300px;background:var(--ink);color:var(--surface);font:400 13px/1.5 var(--f-body);padding:10px 12px 8px;border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.28);white-space:normal;text-transform:none;letter-spacing:0;user-select:text;-webkit-user-select:text;cursor:text}
 #tipbox .tt{user-select:text;-webkit-user-select:text}
 #tipbox .ta{display:flex;justify-content:flex-end;margin-top:6px}
 #tipbox .ta{gap:8px}#tipbox .tm{font:600 11.5px var(--f-body);color:var(--surface);background:color-mix(in srgb,var(--surface) 14%,transparent);border:0;border-radius:7px;padding:3px 9px;cursor:pointer}
@@ -372,6 +373,8 @@ body::before{background:var(--bar)}
 /* kpi şeridi */
 #view-sapan .kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
 #view-sapan .kpi{background:var(--surface);padding:14px 16px 13px;display:flex;flex-direction:column;gap:3px;min-width:0}
+#view-sapan .kpi-go{cursor:pointer;-webkit-tap-highlight-color:transparent}#view-sapan .kpi-go:active{background:var(--surface-2)}#view-sapan .kpi-go .kgo{font-style:normal;color:var(--ink-3);font-weight:500}
+#sp-acik.flash{box-shadow:0 0 0 2px var(--accent);transition:box-shadow .3s}
 #view-sapan .kpi .l{font:600 11px var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
 #view-sapan .kpi .v{font:650 26px/1.15 var(--f-display);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 #view-sapan .kpi .s{font-size:11.5px;color:var(--ink-3)}
@@ -419,6 +422,10 @@ body::before{background:var(--bar)}
 #view-sapan .chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 #view-sapan .chips span{font:500 11.5px var(--f-mono);background:var(--accent-soft);color:var(--accent);border-radius:7px;padding:3px 8px}
 #view-sapan .chips .miss{background:var(--bad-soft);color:var(--bad)}
+#view-sapan .cl-sub{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font:500 12px var(--f-body);color:var(--ink-3)}
+#view-sapan .cl-sub .note{font:500 12px var(--f-mono)}
+#view-sapan .cl-k{font:600 12px var(--f-body);color:var(--ink-2)}#view-sapan .cl-k.live{color:var(--accent)}
+#view-sapan .cl-ok{font:500 12px/1.45 var(--f-body);color:var(--good,var(--bull));overflow-wrap:anywhere}
 #view-sapan .chips span.gs{background:var(--line-2);color:var(--ink-2)}
 #view-sapan .chips .tl.note{background:none;color:var(--ink-3);padding-inline:0;border-radius:0;font:400 12px var(--f-body)}
 
@@ -503,7 +510,7 @@ body::before{background:var(--bar)}
 .sp-chips .spst .dot{width:8px;height:8px;border-radius:50%;display:inline-block}.sp-chips .sh{display:none}
 @media (max-width:370px){.sp-chips{gap:3px}.sp-chips button{padding:0 7px;font-size:12px}}
 @media (max-width:340px){.sp-chips .spst{font-size:0;gap:0}}
-#view-sapan #sp-bugun,#view-sapan #sp-kpis,#view-sapan #sp-metal,#view-sapan #sp-review,#view-sapan #sp-cmp,#view-sapan #sp-histsec,#view-sapan #sp-arsiv{scroll-margin-top:calc(var(--bbh,52px) + 60px)}
+#view-sapan #sp-bugun,#view-sapan #sp-kpis,#view-sapan #sp-acik,#view-sapan #sp-metal,#view-sapan #sp-review,#view-sapan #sp-cmp,#view-sapan #sp-histsec,#view-sapan #sp-arsiv{scroll-margin-top:calc(var(--bbh,52px) + 60px)}
 /* Bugün: KPIs and the report footer read as one card */
 #view-sapan .bugun{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
 #view-sapan .bugun .kpis{border:0;border-radius:0;box-shadow:none;border-bottom:1px solid var(--line)}
@@ -577,7 +584,7 @@ body::before{background:var(--bar)}
 
 </style>
 
-<div id="minibar" aria-hidden="true"><span class="mt">$—</span><span class="md"></span></div><div class="brandbar"><div class="in"><span class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 3.5 12 12.5 19 3.5" stroke="var(--accent-2)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12.5V21" stroke="var(--accent-2)" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="6.2" r="1.9" fill="var(--brand-ink)"/></svg><span class="mt">Sapan</span><small>özel varlık masası</small></span><div class="switch" role="tablist" aria-label="Modüller"><span class="ind" aria-hidden="true"></span><button type="button" role="tab" data-view="servet" aria-selected="true">Servet</button><button type="button" role="tab" data-view="sapan" aria-selected="false">Sapan</button></div><a class="chat" href="https://claude.ai/code/project/chan_012XRbanox1HJaTioLC2oDLu" target="_blank" rel="noopener" title="Claude · Servet projesi" aria-label="Claude · Servet projesi"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></a><a class="chat" href="https://t.me/servet_bro_bot" target="_blank" rel="noopener" title="Telegram · Servet botu" aria-label="Telegram · Servet botu" data-tip="Telegram · Servet botu"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 4 3.5 10.8c-.8.3-.8 1.4 0 1.6l4.3 1.4 1.7 5.2c.2.6 1 .8 1.4.3l2.4-2.3 4.4 3.2c.6.4 1.4.1 1.6-.6L22 5.2c.2-.8-.5-1.5-1-1.200z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m8 13.6 9-6.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a></div></div>
+<div id="minibar" aria-hidden="true"><span class="mt">$—</span><span class="md"></span></div><div class="brandbar"><div class="in"><span class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 3.5 12 12.5 19 3.5" stroke="var(--accent-2)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12.5V21" stroke="var(--accent-2)" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="6.2" r="1.9" fill="var(--brand-ink)"/></svg><span class="mt">Sapan</span><small>özel varlık masası</small></span><div class="switch" role="tablist" aria-label="Modüller"><span class="ind" aria-hidden="true"></span><button type="button" role="tab" data-view="servet" aria-selected="true">Servet</button><button type="button" role="tab" data-view="sapan" aria-selected="false">Sapan</button></div><a class="chat" href="https://claude.ai/code/project/chan_012XRbanox1HJaTioLC2oDLu" target="_blank" rel="noopener" title="Claude · Servet projesi" aria-label="Claude · Servet projesi"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></a><a class="chat" href="https://t.me/servet_bro_bot" target="_blank" rel="noopener" title="Telegram · Servet botu" aria-label="Telegram · Servet botu"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 4 3.5 10.8c-.8.3-.8 1.4 0 1.6l4.3 1.4 1.7 5.2c.2.6 1 .8 1.4.3l2.4-2.3 4.4 3.2c.6.4 1.4.1 1.6-.6L22 5.2c.2-.8-.5-1.5-1-1.200z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m8 13.6 9-6.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a></div></div>
 <main id="view-servet" class="view">
 <div class="wrap">
 <header>
@@ -600,7 +607,7 @@ body::before{background:var(--bar)}
   </div>
   <!-- one card answers "what do I do this month": plan lines, pending lines, data and job warnings (UX IA block 2) -->
   <div class="panel buayk" id="buayk"><div class="bk-h"><span class="tl" data-tip="Bu ay yapman gerekenler tek yerde: aylık plan satırları (akşam görevi plan.js hesaplar; alımı yazınca tik düşer), anlaşılmayan satırların ve veri ya da görev uyarıları. Emir değil, bilgi.">Bu ay yapılacaklar</span><span class="bk-t" id="buayk-t"></span></div><div class="bk" id="buayk-l"><div class="bkl">hesaplanıyor · ilk akşam koşusundan sonra</div></div>
-    <div class="uyari" id="uyari" hidden><span class="uh tl" data-tip="Dikkat etmen gereken durumlar. Bunlar her akşam telefonuna da bildirim olarak gelir (sadece yeni çıkanlar). Her birine dokununca ne yapman gerektiği çıkar.">Dikkat</span><div class="ul"></div><div id="gelen-box" hidden></div></div></div>
+    <div class="uyari" id="uyari" hidden><span class="uh tl" data-tip="Dikkat etmen gereken durumlar. Bunlar her akşam telefonuna da bildirim olarak gelir (sadece yeni çıkanlar). Her birine dokununca ne yapman gerektiği çıkar.">Dikkat</span><div class="ul"></div></div></div>
   <h2 class="h-act">Servet<span class="ti" data-tip="Toplam servetinin dolar bazında seyri. Kesik çizgiler: aynı parayı en başta tamamen altına ya da VOO'ya koysaydın ne olurdu. Grafiğin üzerinde parmağını gezdir: o günün değerleri çıkar."></span><span class="seg per" id="per-t" role="group" aria-label="Dönem"><button type="button" data-p="1h">1H</button><button type="button" data-p="1a">1A</button><button type="button" data-p="3a">3A</button><button type="button" data-p="1y">1Y</button><button type="button" data-p="alis">Alış</button></span></h2>
   <div class="panel" id="hist-chart"><div class="empty">Geçmiş fiyatlar yükleniyor…</div></div>
   <h2 class="h-act">Kovalar — hedefe göre<span class="ti" data-tip="Paranın beş ana kovası ve hedef oranları. Çubuk mevcut payı, siyah çizgi hedefi gösterir. Satıra dokununca o kovayı nereden ve nasıl dolduracağın açılır."></span><button type="button" class="pxbtn vall" id="k-all"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 9l5 5 5-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tümü</span></button></h2>
@@ -614,6 +621,7 @@ body::before{background:var(--bar)}
 </section>
 
 <section class="tab" id="tab-islemler">
+  <div class="panel" id="gelen-panel" hidden><div id="gelen-box"></div></div>
   <h2>Yeni işlem — yaz, ben çözeyim<span class="ti" data-tip="Alım-satımlarını düz yazıyla yaz, panel çözüp kaydeder. Her satır bir işlem. Önce &quot;Çöz&quot; ile kontrol et, sonra &quot;Kaydet&quot;."></span></h2>
   <div class="panel">
     <textarea id="hizli" rows="4" placeholder="Her satır bir işlem. Örnek:
@@ -907,8 +915,9 @@ function kademeHTML(){const o=planNow(),k=o&&o.kademe;if(!k)return '';
   return `<div class="kvl"><b>Kademe</b><span data-tip="${esc(`Metal eksiği ${tgun(k.bas_tarih)} günü $${fmt(k.toplam_usd)} olarak sabitlendi (alım yaptıkça bu rakam değişmez). Kalan = sabitlenen − o günden beri alınan. Her ay ¼'ü; 4. ay kalanın hepsi.`)}">${k.ay_no||1}/4 · bu ay $${fmt(k.alinan_usd||0)} / $${fmt(k.bu_ay_usd||0)} alındı · kalan $${fmt(k.kalan_usd??k.toplam_usd)} <small>(toplam $${fmt(k.toplam_usd)}, ${esc(tgun(k.bas_tarih))})</small></span></div>`}
 function drawKademe(){const el=$('#kademe-k');if(el)el.hidden=true}
 // ---- sekmeler
-function showTab(t){document.querySelectorAll('section.tab').forEach(s=>s.classList.toggle('on',s.id==='tab-'+t));document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));try{localStorage.setItem('sp-tab',t)}catch(e){}}
-document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+function showTab(t){if(!document.getElementById('tab-'+t)||t==='sapan')t='ozet';document.querySelectorAll('section.tab').forEach(s=>s.classList.toggle('on',s.id==='tab-'+t));document.querySelectorAll('nav button[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));try{localStorage.setItem('sp-tab',t)}catch(e){}}
+// only the Servet tab buttons: the Sapan chip bar (#sp-chips) is a nav too, and showTab(undefined) used to hide every tab (empty screen)
+document.querySelectorAll('nav button[data-tab]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
 let t0=(location.hash||'').slice(1); if(!/^(ozet|islemler|kurallar)$/.test(t0)){try{t0=localStorage.getItem('sp-tab')||'ozet'}catch(e){t0='ozet'}} showTab(t0);
 $('#f-tarih').value=today();
 // P-06: the form date follows the Istanbul day while the page stays open (unless the user changed it); a new day re-renders
@@ -997,8 +1006,8 @@ function render(){
     // phone: a two-line row (date · type · symbol · amount · K/Z / bucket · quantity × price · note); desktop keeps the columns (UX P1)
     const nt=notTemiz(i.not),kz=i.kz_usd!=null&&i.tip==='SAT'?`<span class="kzc ${i.kz_usd>=0?'pos':'neg'}" data-tip="${esc('Bu satışın kesinleşen kâr/zararı: satış $'+fmt(i.tutar_usd)+' − maliyet $'+fmt(i.tutar_usd-i.kz_usd)+' = '+usdS(i.kz_usd,0)+' (dolar).')}">K/Z ${usdS(i.kz_usd,0)}</span>`:'';
     const ap=i.adet!=null&&i.fiyat!=null?`${fmt(i.adet,i.adet%1?4:0)} × ${i.tahmini?'≈':''}${fmt(i.fiyat,i.fiyat<10?4:2)} ${esc(i.birim||'')}`:'';
-    const ir=`<div class="ir"><div class="ir1"><span class="mono">${esc(tgun(i.tarih))}</span><span class="pill ${i.tip==='SAT'||i.tip==='CEK'?'bad':'good'}">${esc(i.tip)}</span><b>${esc(i.sym||(i.otomatik?'dışarıdan':''))}</b><span class="mono ia">$${fmt(i.tutar_usd)}</span>${kz}</div><div class="ir2">${[KOVA[i.kova]||esc(i.kova||''),ap,nt?`<span${nt.length>40?` data-tip="${esc(nt)}"`:''}>${esc(nt)}</span>`:''].filter(Boolean).join(' · ')}</div></div>`;
-    ib.insertAdjacentHTML('beforeend',`<tr><td><span class="dt">${esc(i.tarih?i.tarih.slice(8,10)+'.'+i.tarih.slice(5,7)+'.'+i.tarih.slice(2,4):'')}</span>${ir}</td><td><span class="pill ${i.tip==='SAT'||i.tip==='CEK'?'bad':'good'}">${esc(i.tip)}</span></td><td>${esc(i.sym||(i.otomatik?'dışarıdan':''))}</td><td>${KOVA[i.kova]||esc(i.kova||'')}</td><td class="num">${i.adet!=null?fmt(i.adet,i.adet%1?4:0):''}</td><td class="num">${i.fiyat!=null?(i.tahmini?`<span class="tl" data-tip="${esc('Tahmini fiyat ('+(i.fiyat_kaynagi||'son fiyat')+'): işlem yazılırken ödenen fiyat yazılmadı.')}">≈</span> `:'')+fmt(i.fiyat,i.fiyat<10?4:2)+' '+esc(i.birim||''):''}</td><td class="num">${fmt(i.tutar_usd)}</td><td class="num">${kz}</td><td class="hint">${esc(nt)}</td><td>${i.otomatik?'<span class="pill info" data-tip="Alım için nakit yetmediğinden para dışarıdan geldi; otomatik yazıldı. Alımı silince bu kayıt da silinir.">otomatik</span>':`<button class="btn ghost sm${conf?' conf':''}" data-del="${esc(id)}">${conf?'Emin misin?':'sil'}</button>`}${rm?`<span class="msg rowmsg ${rm.kind||''}" role="alert">${esc(rm.t)}</span>`:''}</td></tr>`)});
+    const ir=`<div class="ir"><div class="ir1"><span class="mono">${esc(tgun(i.tarih))}</span><span class="pill ${i.tip==='SAT'||i.tip==='CEK'?'bad':'good'}">${esc(i.tip)}</span><b>${esc(i.sym||(i.otomatik?'dışarıdan':''))}</b><span class="mono ia">$${fmt(i.tutar_usd)}</span>${kz}</div><div class="ir2">${[KOVA[i.kova]||esc(i.kova||''),ap,nt?`<span${nt.length>40?` data-tip="${esc(nt)}"`:''}>${esc(nt)}</span>`:''].filter(Boolean).join(' · ')}</div>${rm?`<div class="msg ir3 ${rm.kind||''}" role="alert">${esc(rm.t)}</div>`:''}</div>`;
+    ib.insertAdjacentHTML('beforeend',`<tr><td><span class="dt">${esc(i.tarih?i.tarih.slice(8,10)+'.'+i.tarih.slice(5,7)+'.'+i.tarih.slice(2,4):'')}</span>${ir}</td><td><span class="pill ${i.tip==='SAT'||i.tip==='CEK'?'bad':'good'}">${esc(i.tip)}</span></td><td>${esc(i.sym||(i.otomatik?'dışarıdan':''))}</td><td>${KOVA[i.kova]||esc(i.kova||'')}</td><td class="num">${i.adet!=null?fmt(i.adet,i.adet%1?4:0):''}</td><td class="num">${i.fiyat!=null?(i.tahmini?`<span class="tl" data-tip="${esc('Tahmini fiyat ('+(i.fiyat_kaynagi||'son fiyat')+'): işlem yazılırken ödenen fiyat yazılmadı.')}">≈</span> `:'')+fmt(i.fiyat,i.fiyat<10?4:2)+' '+esc(i.birim||''):''}</td><td class="num">${fmt(i.tutar_usd)}</td><td class="num">${kz}</td><td class="hint">${esc(nt)}</td><td>${i.otomatik?'<span class="pill info" data-tip="Alım için nakit yetmediğinden para dışarıdan geldi; otomatik yazıldı. Alımı silince bu kayıt da silinir.">otomatik</span>':`<button class="btn ghost sm${conf?' conf':''}" data-del="${esc(id)}">${conf?'Emin misin?':'sil'}</button>`}${rm?`<span class="msg rowmsg ${rm.kind||''}">${esc(rm.t)}</span>`:''}</td></tr>`)});
   ib.querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click',()=>delIslem(b.dataset.del)));
   // kur formu
   // rate form in Turkish number style (UX P2): comma decimals, each field shows the date of the value it holds
@@ -1036,7 +1045,7 @@ function render(){
     const ab2=$('#s-acik tbody');ab2.innerHTML='';(sp.acik||[]).forEach(x=>ab2.insertAdjacentHTML('beforeend',`<tr><td><strong>${esc(x.sym)}</strong></td><td>${esc(x.variant||'')}</td><td>${esc(x.entryDate||'')}</td><td class="num">${fmt(x.fill,2)}</td><td class="num">${fmt(x.stop,2)}</td><td class="num">${fmt(x.last,2)}</td><td class="num ${x.openR>=0?'pos':'neg'}">${fmt(x.openR,2)}</td><td class="num">${x.days??''}</td></tr>`));
     const kb=$('#s-kapanan tbody');kb.innerHTML='';(sp.kapananlar||[]).forEach(x=>kb.insertAdjacentHTML('beforeend',`<tr><td><strong>${esc(x.sym)}</strong></td><td>${esc(x.variant||'')}</td><td>${esc(x.exitDate||'')}</td><td><span class="pill ${x.R>=0?'good':'bad'}">${esc(x.status||'')}</span></td><td class="num ${x.R>=0?'pos':'neg'}">${fmt(x.R,2)}</td><td class="num">${x.days??''}</td></tr>`));}
   // pending lines also show on the İşlemler tab, where they are fixed (UX P2)
-  {const tb=document.querySelector('nav button[data-tab="islemler"]'),n=Object.values(S.gelen||{}).filter(g=>g&&g.durum==='bekliyor'&&!tgNot(g)).length;if(tb){let b=tb.querySelector('.tbadge');if(n&&!b){tb.insertAdjacentHTML('beforeend',' <span class="tbadge" aria-label="bekleyen satır"></span>');b=tb.querySelector('.tbadge')}if(b){b.textContent=n||'';b.hidden=!n}}}
+  {const tb=document.querySelector('nav button[data-tab="islemler"]'),n=Object.values(S.gelen||{}).filter(g=>g&&g.durum==='bekliyor'&&!tgNot(g)).length;if(tb){let b=tb.querySelector('.tbadge');if(n&&!b){tb.insertAdjacentHTML('beforeend',' <span class="tbadge"></span>');b=tb.querySelector('.tbadge')}if(b){b.textContent=n||'';b.hidden=!n;b.title=n+' satır düzeltmeni bekliyor (İşlemler › Bekleyen satırlar)';b.setAttribute('aria-label',b.title)}}}
   try{window.__afterRender&&window.__afterRender(top,kv)}catch(e){console.warn('after',e)}
   drawGelen();
   labelTables();
@@ -1139,17 +1148,19 @@ const CANLI_TRIG='trig_015iHE3zbB854bijEoieuGMG',BUSY_MS=6*60e3,FIYAT_MIN_MS=3*6
 window.__busy=function(){const G=S.gun||{},RQ=window.__reqAt,now=Date.now();
   const pend=RQ&&now-Date.parse(RQ)<BUSY_MS&&!(G.basladi&&G.basladi>=RQ.slice(0,19));
   return !!(pend||(G.durum==='calisiyor'&&now-new Date(G.basladi||0).getTime()<BUSY_MS)||(canliT0&&now-canliT0<FIYAT_MIN_MS&&!(G.bitti&&G.bitti>=new Date(canliT0).toISOString().slice(0,19))))};
-function canliDurum(d){const m=$('#canli-msg');if(!d){return}
+function canliDurum(d){const m=$('#canli-msg');if(!d){return}if(m.dataset.tip&&/izin yok|başlamadı/.test(m.textContent))return;
   if(d.durum==='calisiyor'){m.textContent='· güncelleniyor…';if(Date.now()-new Date(d.basladi||0).getTime()>BUSY_MS)m.textContent='· önceki güncelleme yarım kalmış; ↻ ile tekrar dene'}
   else if(d.durum==='tamam'||d.durum==='kismi'){m.textContent='· canlı ✓'+(d.eksik&&d.eksik.length?` (bulunamadı: ${d.eksik.join(', ')})`:'')}
   else if(d.durum==='hata'){m.textContent='· güncellenemedi: '+(d.not||d.neden||'')}}
 // fires the price task only (never the evening task); returns true when the trigger call went through
-window.__fiyatTetik=async function(){const m=$('#canli-msg');m.textContent='· istek gönderiliyor…';
+window.__fiyatTetik=async function(){const m=$('#canli-msg');delete m.dataset.tip;m.textContent='· istek gönderiliyor…';
   const mcp=await (window.claude?.use?window.claude.use('mcp'):Promise.resolve(null));
   if(!mcp){window.__reqAt=null;m.textContent='· canlı güncelleme bu görünümde yok';return false}
   try{canliT0=Date.now();await mcp.callTool('Claude Code Remote','fire_trigger',{trigger_id:CANLI_TRIG},{cache:false});m.textContent='· güncelleniyor (1–2 dk)…';
     setTimeout(()=>{if(!window.__busy()&&!(S.gun&&S.gun.bitti&&S.gun.bitti>=new Date(canliT0).toISOString().slice(0,19)))m.textContent='· yanıt gelmedi; ↻ ile tekrar dene'},BUSY_MS+2000);return true}
-  catch(e){canliT0=0;window.__reqAt=null;m.textContent='· tetiklenemedi: '+(e.code||e.message||'');return false}};
+  catch(e){canliT0=0;window.__reqAt=null;const c=String(e.code||e.message||''),izin=/403|404/.test(c);
+    m.textContent=izin?'· ↻ izin yok':'· ↻ başlamadı';
+    m.dataset.tip=izin?'↻ GitHub’daki yenileme işini başlatamadı ('+c+'): telefondaki anahtarın Actions izni yok. GitHub › Settings › Developer settings › Fine-grained tokens › anahtar › Actions: Read and write. Fiyatlar akşam 19:15’te yine güncellenir.':'↻ yenileme işini başlatamadı ('+c+'). Biraz sonra tekrar dene; fiyatlar akşam 19:15’te yine güncellenir.';return false}};
 $('#hedef-f').addEventListener('submit',async e=>{e.preventDefault();const sb=e.target.querySelector('button[type=submit]');if(sb.disabled)return;const h={};let s=0;['altin','spx','sistem','usd_faiz','btc'].forEach(k=>{h[k]=parseFloat($('#h-'+k).value)||0;s+=h[k]});if(Math.round(s)!==100){setMsg('#h-msg',`Toplam %${s}; 100 olmalı.`,'err');return}
   sb.disabled=true;try{await save('ayarlar/hedef',h);setMsg('#h-msg','Kaydedildi.','ok')}catch(err){setMsg('#h-msg','Yazılamadı: '+errTxt(err),'err')}finally{sb.disabled=false}});
 // monthly amount for plan.js (WP-07 #4, contract 7): ayarlar/plan = {aylik_tl|null, gun}
@@ -1423,10 +1434,10 @@ function drawGelen(){const box=$('#gelen-box');if(!box)return;const L=Object.ent
   // answers to processed notes (gelen.sonuc) and the bot's last read (ayarlar/telegram.son): the reply is never lost (UX med)
   const Y=sonYanitlar(),tgs=S.tg&&S.tg.son?`<span class="note"> · bot son okuma ${esc(tgun(String(S.tg.son).slice(0,10)))} ${esc(new Date(S.tg.son).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'}))}</span>`:'';
   const yh=Y.length?`<div class="gl-y"><div class="hint gl-h"><span class="tl" data-tip="İşlenmiş notlarına verilen son yanıtlar (en yeni üstte). Tam metin için satıra dokun.">Son yanıtlar</span>${tgs}</div>${Y.map(g=>`<div class="gl-yr" data-tip="${esc('Notun ('+dm(g.tarih)+'): '+String(g.metin||'')+' — Yanıt: '+String(g.sonuc||''))}"><span class="mono">${esc(dm(g.tarih))}</span><span>${esc(g.sonuc)}</span></div>`).join('')}</div>`:'';
-  box.hidden=!window.__gelenOpen||!(L.length||gelenMsg||Y.length);if(box.hidden){box.innerHTML='';return}
-  box.innerHTML=`<div class="hint gl-h"><span class="tl" data-tip="Panelin anlayamadığı satırlar ve Telegram botuna yazdığın notlar. Düzelt: satırı hızlı giriş kutusuna taşır; orada düzeltip Çöz, sonra Kaydet. Tamam: notu okundu yapar. Sil: notu siler.">Bekleyen satırlar</span></div>`+L.map(([id,g])=>{const tg=g.kaynak==='telegram',m=String(g.metin||'');return `<div class="gl-r"><div class="gl-t"><span class="mono${tg?' gl-tm':''}"${tg&&m.length>120?` data-tip="${esc(m)}"`:''}>${esc(m)}</span><div class="hint">${esc(dm(g.tarih))}${tg?' · <span class="pill info gl-tg" data-tip="Telegram botuna yazdığın not. Bot bunu saatte bir okur.">Telegram</span>':''}${g.konu?` · <span data-tip="${esc('Yanıtladığın bildirim: '+(g.konu_metin||konuAd(g.konu)))}">${esc(konuAd(g.konu))}</span>`:''}${g.hata?' · '+esc(hataAd(g.hata)):''}</div></div><div class="gl-b">${tgNot(g)?`<button type="button" class="btn ghost sm" data-gok="${esc(id)}">Tamam</button>`:(()=>{const pg=paraGiris(m);return (pg?`<button type="button" class="btn ghost sm" data-gfix="${esc(id)}" data-gpre="${esc(pg)}" data-tipact data-tip="${esc('Bu satır işlem değil, elindeki parayı anlatıyor gibi. Dokununca kutuya \''+pg+'\' yazılır; doğruysa Çöz → Kaydet.')}">Para girişi</button>`:'')+`<button type="button" class="btn ghost sm" data-gfix="${esc(id)}">Düzelt</button>`})()}<button type="button" class="btn ghost sm${gelenConf===id?' conf':''}" data-gdel="${esc(id)}">${gelenConf===id?'Emin misin?':'Sil'}</button></div></div>`}).join('')+(gelenMsg?`<div class="msg ${gelenMsg.k}" role="alert">${esc(gelenMsg.t)}</div>`:'')+yh}
+  box.hidden=!(L.length||gelenMsg||Y.length);{const gp=$('#gelen-panel');if(gp)gp.hidden=box.hidden}if(box.hidden){box.innerHTML='';return}
+  box.innerHTML=`<div class="hint gl-h"><span class="tl" data-tip="Panelin anlayamadığı satırlar ve Telegram botuna yazdığın notlar. İşlemler sekmesindeki sarı sayı, bunlardan Telegram notu olmayanları sayar. Düzelt: satırı hızlı giriş kutusuna taşır; orada düzeltip Çöz, sonra Kaydet. Tamam: notu okundu yapar. Sil: notu siler.">Bekleyen satırlar · ${L.filter(([,g])=>!tgNot(g)).length}${L.some(([,g])=>tgNot(g))?` <span class="note">+ ${L.filter(([,g])=>tgNot(g)).length} Telegram notu</span>`:''}</span></div>`+L.map(([id,g])=>{const tg=g.kaynak==='telegram',m=String(g.metin||'');return `<div class="gl-r"><div class="gl-t"><span class="mono${tg?' gl-tm':''}"${tg&&m.length>120?` data-tip="${esc(m)}"`:''}>${esc(m)}</span><div class="hint">${esc(dm(g.tarih))}${tg?' · <span class="pill info gl-tg" data-tip="Telegram botuna yazdığın not. Bot bunu saatte bir okur.">Telegram</span>':''}${g.konu?` · <span data-tip="${esc('Yanıtladığın bildirim: '+(g.konu_metin||konuAd(g.konu)))}">${esc(konuAd(g.konu))}</span>`:''}${g.hata?' · '+esc(hataAd(g.hata)):''}</div></div><div class="gl-b">${tgNot(g)?`<button type="button" class="btn ghost sm" data-gok="${esc(id)}">Tamam</button>`:(()=>{const pg=paraGiris(m);return (pg?`<button type="button" class="btn ghost sm" data-gfix="${esc(id)}" data-gpre="${esc(pg)}" data-tipact data-tip="${esc('Bu satır işlem değil, elindeki parayı anlatıyor gibi. Dokununca kutuya \''+pg+'\' yazılır; doğruysa Çöz → Kaydet.')}">Para girişi</button>`:'')+`<button type="button" class="btn ghost sm" data-gfix="${esc(id)}">Düzelt</button>`})()}<button type="button" class="btn ghost sm${gelenConf===id?' conf':''}" data-gdel="${esc(id)}">${gelenConf===id?'Emin misin?':'Sil'}</button></div></div>`}).join('')+(gelenMsg?`<div class="msg ${gelenMsg.k}" role="alert">${esc(gelenMsg.t)}</div>`:'')+yh}
 document.addEventListener('click',async e=>{
-  if(e.target.closest('#gelen-chip')){window.__gelenOpen=!window.__gelenOpen;gelenMsg=null;render();return}
+  if(e.target.closest('#gelen-chip')){gelenMsg=null;showTab('islemler');render();const gp=$('#gelen-panel');if(gp&&!gp.hidden)gp.scrollIntoView({block:'start'});return}
   const ok=e.target.closest('[data-gok]');if(ok){const id=ok.dataset.gok,g=S.gelen[id];if(!g||!db)return;
     try{await save('gelen/'+id,{...g,durum:'okundu',okundu:new Date().toISOString()});S.gelen[id]={...g,durum:'okundu'};gelenMsg={k:'ok',t:'Okundu: '+String(g.metin||'').slice(0,40)}}catch(err){gelenMsg={k:'err',t:'Kaydedilemedi: '+errTxt(err)}}render();return}
   const f=e.target.closest('[data-gfix]'),d=e.target.closest('[data-gdel]');if(!f&&!d)return;
@@ -1579,7 +1590,7 @@ render();start();
     piyasa: "BIST 100'ün 200 günlük ortalamaya uzaklığı. Ortadaki çizgi = ortalama. Sağa (yeşil) ortalamanın üstü, sola (kırmızı) altı. Üstünde olunca filtre açılır.",
     R: "R = işlem başına riske edilen tutar. +1R riske ettiğin kadar kazandın, −1R riske ettiğin kadar kaybettin demek. Örn. 1.000 TL riskle +2R = +2.000 TL.",
     yakin: "O gün sinyal vermeyen ama canlı plan (E+G) sinyaline en yakın hisse. Küçük harf hangi kural (E ya da G), sayı kaç şartın sağlandığı (3/4 = 4 şarttan 3'ü tamam). Eksik şartlar satıra dokununca açılan raporda. Canlı tarama başlamadan önceki eski günlerde emekli Ana kurulumu gösterilir ('ana' etiketiyle).",
-    yakin_canli: "Canlı planın (E = 55 günlük zirve kırılımı, G = yapı kırılımı) şartlarına en yakın hisseler. Piyasa filtresi (XU100 EMA200 üstünde) herkes için ortak olduğu için puana katılmaz; filtre kapalıyken şartlar tamamlansa da canlı alım olmaz.",
+    yakin_canli: "İzleme listesi, alım değil: bu hisseler sinyal vermedi. Canlı planın (E = 55 günlük zirve kırılımı, G = yapı kırılımı) şartlarına en yakın hisseler. Piyasa filtresi (XU100 EMA200 üstünde) herkes için ortak olduğu için puana katılmaz; filtre kapalıyken şartlar tamamlansa da canlı alım olmaz.",
     hafta: "Cuma akşamı yazılan haftalık değerlendirme: sistem ne durumda, gerçek paraya geçmek için ne kadar yol var.",
     karar: "Canlı planın (E+G) genel durumu, kapanan işlem sayısına göre. Sarı = henüz karar yok: 30'dan az kapanan işlemle kural hakkında konuşulmaz, 30–80 arası kanıt birikiyor, sağlam karar için ~80 gerekir. Yeşil = 80+ işlemde ortalama +0,35R ve üstü. Kırmızı = 80+ işlemde beklentinin altında, gözden geçirilmeli.",
     ana_emekli: "Bu kutular emekli Ana stratejinin kâğıt sonuçları (12 Kas 2026'da bırakıldı; geçmiş testte işlem başı +0,01R). Sadece karşılaştırma için duruyor. Canlı plan E+G'nin sonucu aşağıdaki 'Canlı plan sonuç eğrisi'nde.",
@@ -1695,9 +1706,9 @@ render();start();
     $('kpis').innerHTML = `<div class="kpi-tag"><span class="pill ${kStale||soNew?'p-wait':'p-bull'}" data-tip="${esc(TIP.bugun)}">${kStale||soNew?'Son rapor':'Bugün'}</span><span class="note" data-tip="${esc(L0&&L0.kod?'Teknik: rapor kodu '+(L0.kod.paket||'')+' · '+(L0.kod.hash||''):'Akşam raporunun tarihi.')}">${L0?esc(tg(L0.date))+' akşamı':'henüz rapor yok'}</span>${fresh}${vrChip}${blkChip}<p class="verd">${esc(verd)}</p></div>` + [
       {v: mk&&mk.close?(mk.ok?'açık':'kapalı'):'–', c: mk&&mk.close?(mk.ok?'var(--bull)':'var(--bear)'):'', l:T('filtre','Piyasa filtresi'), s: `<span class="tl" data-tip="${esc(mkTip)}">${esc(gapTxt)}</span>${mk&&mk.changePct!=null?`<span class="s2">${esc(tg(mkD))} · o gün ${fmtPct(mk.changePct,1)}</span>`:''}`},
       {v: yarin0.length?yarin0.length+' AL':'yok', l:T('yarin','Yarın açılış'), s: yarin0.length?yarin0.slice(0,3).map(t=>esc(t.sym)).join(', '):(L0&&!m0.ok?'filtre kapalı, alım yok':'işlem yok')},
-      {v: String(akO.length), l:T('acik_kpi','Açık kâğıt işlem'), s: ak.length ? `${akO.filter(isLive).length} canlı · ${akO.length-akO.filter(isLive).length} gölge${akB.length?' · '+akB.length+' bekliyor':''}` : 'hiç yok'},
+      {go:'sp-acik', v: String(akO.length), l:T('acik_kpi','Açık kâğıt işlem'), s: ak.length ? `${akO.filter(isLive).length} canlı · ${akO.length-akO.filter(isLive).length} gölge${akB.length?' · '+akB.length+' bekliyor':''}` : 'hiç yok'},
       {v: g10.ok+'/10', l:`<span class="tl" data-tip="${esc('Sistem kovasına gerçek para koymadan önce 10 şart (Kurallar › A1–A10). Veriden ölçülenler otomatik: '+g10.list.filter(x=>x.auto).map(x=>x.k+' '+x.txt+(x.ok?' ✓':'')).join(' · ')+'. Diğerleri elle işaretlenir. Sağlam karar için ~80 kapanan işlem önerilir.')}">Canlıya geçiş</span>`, s: g10.blk?`şart · en uzak: ${esc(g10.blk)}`:'şart tamam'},
-    ].map(k=>`<div class="kpi"><span class="l">${k.l}</span><span class="v"${k.c?` style="color:${k.c}"`:''}>${k.v}</span><span class="s">${k.s}</span></div>`).join('');
+    ].map(k=>k.go?`<div class="kpi kpi-go" role="button" tabindex="0" data-goto="${k.go}" aria-label="Açık ve bekleyen kâğıt işlemlerin ayrıntısı"><span class="l">${k.l}</span><span class="v">${k.v} <i class="kgo" aria-hidden="true">›</i></span><span class="s">${k.s}</span></div>`:`<div class="kpi"><span class="l">${k.l}</span><span class="v"${k.c?` style="color:${k.c}"`:''}>${k.v}</span><span class="s">${k.s}</span></div>`).join('');
     // status in the sticky chip bar (WP-09 item 3): filter and tomorrow's signal from the newest source
     { const st = document.getElementById('sp-st'); if (st) { st.innerHTML = L0 ? `<i class="dot" style="background:${mk.ok?'var(--bull)':'var(--bear)'}"></i><span class="lg">${yarin0.length?yarin0.length+' AL':'filtre '+(mk.ok?'açık':'kapalı')}</span><span class="sh">${yarin0.length?yarin0.length+' AL':(mk.ok?'açık':'kapalı')}</span>` : '—';
       st.dataset.tip = L0 ? `Piyasa filtresi ${mk.ok?'açık':'kapalı'} (${gapTxt}, ${tg(mkD)}). Yarın açılış: ${yarin0.length?yarin0.map(t=>t.sym).join(', '):'işlem yok'}. Kaynak: ${tg(L0.date)} raporu${soNew?' ve '+tg(SO.tarih)+' özeti':''}.` : 'Henüz rapor yok.'; } }
@@ -1708,8 +1719,9 @@ render();start();
         const when = `${tg(t.entryDate||t.signalDate)}${t.signalHour?' '+esc(t.signalHour):''}`;
         const rk = al&&t.stop ? 100*(t.stop/al-1) : null, pnl = !wait&&al&&t.last ? 100*(t.last/al-1) : null;
         const stopTip = `Stop ${fmt(t.stop)}: fiyat buna inerse kâğıt işlem kapanır.${t.atr2!=null?' Mesafe 2×ATR = '+fmt(t.atr2)+' TL/hisse.':''} ${tpTxt(t)}.`;
-        const l2 = wait ? `alış ${fmt(t.entry)} · <span class="tl" data-tip="${esc(stopTip)}">stop ${fmt(t.stop)}</span> · ${t.tf==='4s'?'sonraki 4s mumda':'yarın açılışta'}`
-          : `Alış ${fmt(al)} → son ${fmt(t.last)} · <span class="tl" data-tip="${esc(stopTip)}">stop ${fmt(t.stop)}${rk!=null?' ('+fmtPct(rk,1)+')':''}</span>`;
+        const hd = t.target!=null ? `<span class="tl" data-tip="${esc('Hedef '+fmt(t.target)+': fiyat buna çıkarsa kâğıt işlem kârla kapanır.')}">hedef ${fmt(t.target)}</span>` : `<span class="tl" data-tip="${esc('Bu kuralda sabit hedef yok: stop yükselerek kârı izler (iz süren stop). '+tpTxt(t)+'.')}">hedef yok</span>`;
+        const l2 = wait ? `alış ${fmt(t.entry)} · <span class="tl" data-tip="${esc(stopTip)}">stop ${fmt(t.stop)}</span> · ${hd} · ${t.tf==='4s'?'sonraki 4s mumda':'yarın açılışta'}`
+          : `Alış ${fmt(al)} → son ${fmt(t.last)} · <span class="tl" data-tip="${esc(stopTip)}">stop ${fmt(t.stop)}${rk!=null?' ('+fmtPct(rk,1)+')':''}</span> · ${hd}`;
         // liquidity decides whether a shadow K/L trade counts (only the top-100 liquid shares are judged)
         const lq = t.liq!=null ? `<span class="tl" data-tip="${esc(`Likidite sırası ${t.liq} (30 günlük ortalama hacme göre). Gölge K ve L karşılaştırmasında yalnız ilk 100 likit hissenin işlemleri sayılır: bu işlem ${t.liq<=100?'sayılır':'sayılmaz (yalnız kayıt için)'}.`)}">likit #${t.liq} · ${t.liq<=100?'sayılır':'sayılmaz'}</span>` : '';
         const vl = t.vol!=null ? `<span class="tl" data-tip="${esc('Sinyal mumunun hacmi, önceki 20 mum ortalamasının '+fmt(t.vol,1)+' katı.')}">hacim ${fmt(t.vol,1)}×</span>` : '';
@@ -1818,13 +1830,19 @@ render();start();
     const arr = v => Array.isArray(v) ? v : v ? [v] : [];
     const eks = c => arr(c.eksik).map(x=>{const far=x==='zirve kırılımı'&&c.zirveUzak!=null?` (%${fmt(c.zirveUzak,1)} uzak)`:x==='tepe kırılımı'&&c.tepeUzak!=null?` (%${fmt(c.tepeUzak,1)} uzak)`:'';return `<span class="miss" data-tip="${esc('Eksik şart: '+(COND[x]||x)+(c.note?' '+c.note+'.':''))}">${esc((EAD[x]||x)+far)}</span>`}).join('');
     const chg = c => c.chg!=null ? `<span class="note" data-tip="${esc('O günün fiyat değişimi.'+(c.n52!=null?(c.n52>=1?' 52 haftalık zirvesinde':' 52 haftalık zirvesinin %'+fmt(100*(1-c.n52),0)+' altında')+'; aynı gün birden çok sinyal olursa zirveye en yakın olan önce alınır.':''))}">o gün ${fmtPct(c.chg,1)}</span>` : '';
-    const card = c => `<div class="cl"><div class="cl-head"><span class="cl-sym">${TV(c.sym)}</span><span class="mono" data-tip="${esc(c.of+' şarttan '+c.score+'\'ü tamam.')}">${c.score}/${c.of} şart</span></div><div class="meter"><i style="width:${Math.round(100*c.score/c.of)}%"></i></div><div class="chips">${arr(c.eksik).length?`<span class="mlbl">eksik:</span>${eks(c)}`:uz(c)}</div><div class="chips">${kch(c)}${chg(c)}</div></div>`;
+    // watch-list card (Bro, 10 Dec): rule name in the head (not a chip that reads like a condition), what is missing, what is met.
+    // The condition lists are the scanner's (bulut/scan.js, clLive); shown only when the count matches the report's
+    const SART = {E:['zirve kırılımı','SMA200 üstü','SMA50>SMA200','6 ay getiri ilk %30'],G:['tepe kırılımı','SMA200 üstü','SMA50>SMA200',"EMA20'ye geri çekilme",'SMA50 üstü','yükselen dip','hacim 1,2×']};
+    const tam = c => {const A=SART[c.kural];if(!A||A.length!==c.of)return '';const m=new Set(arr(c.eksik)),ok=A.filter(x=>!m.has(x));
+      return ok.length?`<div class="cl-ok" data-tip="${esc('Tamam olan şartlar: '+ok.map(x=>COND[x]||x).join(' '))}">✓ ${esc(ok.join(' · '))}</div>`:''};
+    const kad = c => `<span class="cl-k${c.kural==='E'||c.kural==='G'?' live':''}" data-tip="${esc('Kural '+(KUR[c.kural]||'Ana')+'. '+(c.note||'')+' Bu bir izleme listesi: alım sinyali değil.')}">kural ${esc(KUR[c.kural]||'Ana (emekli)')}</span>`;
+    const card = c => `<div class="cl"><div class="cl-head"><span class="cl-sym">${TV(c.sym)}</span><span class="mono" data-tip="${esc(c.of+' şarttan '+c.score+'\'ü tamam. Hepsi tamam olunca (ve piyasa filtresi açıkken) sinyal olur.')}">${c.score}/${c.of} şart</span></div><div class="meter"><i style="width:${Math.round(100*c.score/c.of)}%"></i></div><div class="cl-sub">${kad(c)}${chg(c)}</div><div class="chips">${arr(c.eksik).length?`<span class="mlbl">eksik:</span>${eks(c)}`:uz(c)}</div>${tam(c)}</div>`;
     const clAll = L.closest_canli||[], clLive = clAll.slice(0,3).map(card).join('');
     const cl = (L.closest||[]).map(c=>card({kural:'ana',...c})).join('');
     { const ad = $('ana-aday'); if (ad) { ad.innerHTML = cl; const w = ad.closest('.wk'); if (w) w.style.display = cl ? '' : 'none'; } }
     // the market gauge and the open positions moved up (Bugün KPI, 'Açık kâğıt işlemler'); this footer keeps only what is new
     return `<div class="wk">${yarin.length||sat.length||golge.length?`<div class="box"><h3>Yarın açılış (E+G)${I('yarin')}</h3><div class="sigs">${sig}</div>${golge.length?`<div class="chips"><span class="tl note" data-tip="${esc(TIP.golge)}">kıyas sinyalleri (gerçek değil):</span>${golge.map(t=>`<span class="gs" data-tip="${esc(shTip(t))}">${esc(t.sym)} · ${esc(vName(vOf(t)))}</span>`).join('')}</div>`:''}</div>`:''}
-      <details class="box yk"><summary><h3>Sinyale en yakın (E+G)${I('yakin_canli')}</h3><span class="note">${clAll.length?esc(clAll.slice(0,3).map(c=>c.sym).join(', ')):'henüz yok'}</span></summary><div class="closest">${clLive||'<span class="note">Bu rapor için henüz yok; bu akşamki taramadan itibaren dolar.</span>'}</div>${L.market&&!L.market.ok?'<p class="note" style="margin:8px 0 0">Piyasa filtresi kapalı: şartlar tamamlansa da canlı alım yapılmaz.</p>':''}</details></div>
+      <details class="box yk"><summary><h3>Sinyale en yakın (E+G)${I('yakin_canli')}</h3><span class="note">İzleme listesi, alım değil${clAll.length?' · '+esc(clAll.slice(0,3).map(c=>c.sym).join(', ')):''}</span></summary><div class="closest">${clLive||'<span class="note">Bu rapor için henüz yok; bu akşamki taramadan itibaren dolar.</span>'}</div>${L.market&&!L.market.ok?'<p class="note" style="margin:8px 0 0">Piyasa filtresi kapalı: şartlar tamamlansa da canlı alım yapılmaz.</p>':''}</details></div>
       <details class="hist tam"><summary><span class="note">Raporun tam metni</span></summary><p>${esc(temiz(L.summary))}</p></details>`;
   }
 
@@ -1917,7 +1935,7 @@ render();start();
   btn.setAttribute('data-src','1');
   btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 5.5v6.5c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8V5.5M4.5 12v6.5c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8V12" stroke="currentColor" stroke-width="1.8"/></svg><span class="dot"></span>';
   bar.insertBefore(btn,chat);
-  const rf=document.createElement('button');rf.type='button';rf.className='srcbtn rfbtn';rf.id='rf-btn';rf.setAttribute('aria-label','Her şeyi yenile');
+  const rf=document.createElement('button');rf.type='button';rf.className='srcbtn rfbtn';rf.id='rf-btn';rf.setAttribute('aria-label','Her şeyi yenile');rf.title='Fiyatları şimdi yenile';rf.setAttribute('data-tipact','');rf.setAttribute('data-tip','↻ Fiyatları ve kuru şimdi çeker (1–2 dk). GitHub’daki “yenile” işini başlatır; sonuç üstteki yeşil etikette görünür. Akşam 19:15’te bu iş kendiliğinden de çalışır.');
   rf.innerHTML='<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   bar.insertBefore(rf,btn);
   const ov=document.createElement('div');ov.id='src-ov';const sh=document.createElement('div');sh.id='src-sh';sh.setAttribute('role','dialog');sh.setAttribute('aria-label','Veri kaynakları');
@@ -2232,7 +2250,7 @@ render();start();
     const al=$('#uyari');if(al){const a0=alerts(vars,top,kv),rz=a0.find(x=>x.rozet),a=a0.filter(x=>!x.rozet);al.hidden=!a.length;
       {const h=document.querySelector('#k-all')&&document.querySelector('#k-all').parentElement;let b=document.getElementById('kova-rozet');if(h&&!b){h.querySelector('.ti').insertAdjacentHTML('afterend','<span id="kova-rozet" class="uc bad" hidden></span>');b=document.getElementById('kova-rozet')}
         if(b){b.hidden=!rz;if(rz){b.textContent=rz.t.replace(/^Dağılım hedeften uzak · (\d+) kova$/,'$1 kova uzak');b.dataset.tip=rz.d}}}{const uh=al.querySelector('.uh'),U=S.uyariSon,u0=U&&U.liste&&U.liste[0];if(uh){if(!uh.dataset.base)uh.dataset.base=uh.dataset.tip||'';uh.dataset.tip=uh.dataset.base+(u0?` Son bildirim ${window.__tgun(U.tarih)}: ${u0.metin}${U.liste.length>1?' (+'+(U.liste.length-1)+')':''}`:'')}}
-      al.querySelector('.ul').innerHTML=a.map(x=>x.gelen?`<button type="button" class="uc ${x.c} gl" id="gelen-chip" aria-expanded="${!!window.__gelenOpen}">${esc(x.t)}</button>`:`<span class="uc ${x.c}" data-tip="${esc(x.d)}">${esc(x.t)}</span>`).join('')}
+      al.querySelector('.ul').innerHTML=a.map(x=>x.gelen?`<button type="button" class="uc ${x.c} gl" id="gelen-chip" title="İşlemler › Bekleyen satırlar">${esc(x.t)}</button>`:`<span class="uc ${x.c}" data-tip="${esc(x.d)}">${esc(x.t)}</span>`).join('')}
     // 7 · satırlar: mini trend + $/% görünümü
     document.querySelectorAll('#var-tbl tr.vr').forEach(r=>{const v=S.var[r.dataset.sym];if(!v)return;const vs=r.querySelector('.vsum');if(!vs)return;const c=dayChg(v),d=f.degerUSD(v),p=f.fiyatOf(v);
       const kz=v.maliyet_usd&&d!=null?100*(d-v.maliyet_usd)/v.maliyet_usd:null;
@@ -2841,6 +2859,8 @@ button,a,[role=tab]{-webkit-tap-highlight-color:transparent}
 #dtl:not(.acik) .big{font-size:17px}
 #dtl:not(.acik){gap:0}
 </style>
+<script>(()=>{const go=e=>{const k=e.target.closest('[data-goto]');if(!k||e.target.closest('[data-tip]'))return;if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();const t=document.getElementById(k.dataset.goto);if(!t)return;
+  t.scrollIntoView({behavior:'smooth',block:'start'});t.classList.add('flash');setTimeout(()=>t.classList.remove('flash'),1200)};document.addEventListener('click',go);document.addEventListener('keydown',go)})();</script>
 <script>window.addEventListener('click',e=>{const h=e.target.closest('#dtl .dh');if(!h||e.target.closest('[data-tip]'))return;document.getElementById('dtl').classList.toggle('acik')},true);</script>
 <style>
 #dtl .dh{display:grid;gap:10px;padding-right:0}
@@ -2889,6 +2909,7 @@ button,a,[role=tab]{-webkit-tap-highlight-color:transparent}
 .frs.w{background:var(--warn-soft);color:var(--warn)}.frs.old{background:var(--bad-soft);color:var(--bad)}
 .frs.ok{cursor:help}
 #asof{display:inline-flex}
+#canli-msg{display:inline-block;max-width:100%;vertical-align:middle;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* hero */
 .dchip .dd{font-family:var(--f-body);font-weight:600;opacity:.85}
 #toplam-not{line-height:1.6}#toplam-not .tl{text-decoration-color:color-mix(in srgb,var(--brand-mute) 70%,transparent)}
@@ -2950,7 +2971,8 @@ td.num small.u.tl{text-decoration-color:var(--line)}
   #islem-tbl td:first-child{flex:1;min-width:0;padding:0}
   #islem-tbl td:not(:first-child):not(:last-child){display:none}
   #islem-tbl td:last-child{flex:none;padding:0}#islem-tbl td:last-child::before{content:none}
-  #islem-tbl .dt{display:none}#islem-tbl .ir{display:block}
+  #islem-tbl .dt{display:none}#islem-tbl .ir{display:block}#islem-tbl td:last-child .rowmsg{display:none}
+  #islem-tbl .ir3{display:block;margin-top:6px;font:500 12.5px/1.4 var(--f-body);white-space:normal;overflow-wrap:anywhere}
   #islem-tbl .ir1{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font:500 13.5px var(--f-body)}
   #islem-tbl .ir1 .mono{font-size:12px;color:var(--ink-3)}#islem-tbl .ir1 .pill{font-size:10.5px;padding:1px 7px}
   #islem-tbl .ir1 .ia{margin-left:auto;color:var(--ink);font-size:13px}
