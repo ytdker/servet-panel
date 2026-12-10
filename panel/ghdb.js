@@ -144,6 +144,8 @@
       return gh(data === undefined ? 'DELETE' : 'PUT', url, body).then(function (r) {
         if ((r.status === 409 || r.status === 422 || (r.status === 404 && data === undefined)) && tries > 0) return freshSha(key).then(function () { return putDoc(key, makeData, tries - 1); });
         if (r.status === 404 && data === undefined) return null;
+        // a read-only key (Contents: Read) gets 403 on writes; the repo check at setup cannot see a fine-grained token's own permissions
+        if (r.status === 403) throw err('yazma izni yok', 'Anahtarın yazma izni yok. GitHub’da anahtara Contents: Read and write ver.');
         return json(r).then(function (j) {
           if (data === undefined) delete tree[key]; else { tree[key] = j.content.sha; blobs[j.content.sha] = JSON.parse(ser(data)); }
           etag = null; emit(); persist(); return null;

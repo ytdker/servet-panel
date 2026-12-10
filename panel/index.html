@@ -2605,12 +2605,16 @@ render();start();
 #sp-alarm form{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}#sp-alarm form input{flex:1 1 180px;min-width:0;font:15px var(--f-body);padding:9px 11px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--ink)}
 #sp-alarm form button{border:0;border-radius:10px;padding:9px 16px;min-height:44px;background:var(--accent);color:var(--surface);font:700 14px var(--f-body);cursor:pointer}
 #sp-alarm .am{font:500 12px var(--f-body);color:var(--ink-3);min-height:0}#sp-alarm .am:empty{display:none}
+#sp-alarm .rmerr{flex:1 1 160px;min-width:0;color:var(--bad);font:600 12.5px/1.35 var(--f-body);overflow-wrap:anywhere}
+#al-toast{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));z-index:90;display:flex;align-items:center;gap:10px;width:max-content;max-width:min(92vw,420px);box-sizing:border-box;padding:10px 12px 10px 14px;border-radius:14px;background:var(--ink);color:var(--surface);font:500 13.5px/1.35 var(--f-body);box-shadow:0 12px 32px rgba(0,0,0,.3);opacity:0;pointer-events:none;transform:translate(-50%,12px);transition:opacity .2s,transform .2s}
+#al-toast.on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}#al-toast.err{background:var(--bad);color:#fff}
+#al-toast span{min-width:0;overflow-wrap:anywhere}#al-toast .undo{flex:none;border:1px solid currentColor;background:none;color:inherit;border-radius:8px;padding:6px 12px;min-height:36px;cursor:pointer;font:600 12.5px var(--f-body)}
 #sp-alarm .am.pine{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;color:var(--ink-2)}
 #sp-alarm .am.pine .rm{border:1px solid var(--accent);background:none;color:var(--accent);border-radius:8px;padding:6px 12px;min-height:36px;cursor:pointer;font:600 12.5px var(--f-body)}
 </style>
 <script>
 // Dönüş: altın/gümüş/platin (sapan/metal) + panelden eklenen alarmlar (alarmlar/*, sonuç sapan/alarm). Hesap gece görevindeki metal.js'te (gece.js, her gece 03:20).
-(()=>{let M=null,A=null,AL={},db=null,msg='',armRm=null,armT=0,undo=null;const esc=window.__esc;
+(()=>{let M=null,A=null,AL={},db=null,msg='',armRm=null,armT=0,undo=null,rmErr=null;const gone=new Set();const esc=window.__esc;
   const tr=(x,d)=>x==null?'—':Number(x).toLocaleString('tr-TR',{minimumFractionDigits:d??(x>=1000?0:x>=10?2:3),maximumFractionDigits:d??(x>=1000?0:x>=10?2:3)});
   const AY=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];const tg=t=>t?(+t.slice(8,10))+' '+AY[+t.slice(5,7)-1]:'—';const dm=t=>t?t.slice(8,10)+'.'+t.slice(5,7):'—';
   window.__donus=()=>({M,A});
@@ -2718,7 +2722,13 @@ render();start();
     return `<details class="dn-c${v.veri_yok?' stale':''}" data-k="${esc(key)}"${OPEN.has(key)?' open':''}><summary class="mh"><span class="nm"><b>${esc(v.ad)}</b><span class="px">${para(v.fiyat,v)}</span>${kp}</span>${etiket}${yenil?'<i class="spn dk-spn" aria-label="yenileniyor"></i>':''}${spark(v)}<span class="ln2">${bk}${nb(v.tv,v.ad)}</span>${ant}</summary>
       <div class="dnb">${firsat(v)}${kvH}${grafik(v,notBant(not))}${sil?`<div class="ms">${rmBtn(sil)}</div>`:''}</div></details>`}
   // two-step delete (UX-08): first tap arms the button for 4 s, the second tap soft-deletes
-  const rmBtn=id=>armRm===id?`<button class="rm conf" type="button" data-rm="${esc(id)}" aria-label="Silmeyi onayla">Emin misin?</button>`:`<button class="rm" type="button" data-rm="${esc(id)}" aria-label="Alarmı sil">Sil</button>`;
+  // a failed delete shows its reason next to the button (the section message is often off-screen on the phone)
+  const rmBtn=id=>(rmErr&&rmErr.id===id?`<span class="rmerr" role="alert">${esc(rmErr.t)}</span>`:'')+(armRm===id?`<button class="rm conf" type="button" data-rm="${esc(id)}" aria-label="Silmeyi onayla">Emin misin?</button>`:`<button class="rm" type="button" data-rm="${esc(id)}" aria-label="Alarmı sil">Sil</button>`);
+  // outcome of a delete / undo as a bar at the bottom of the screen, where the thumb is (the card itself is gone)
+  let toastT=0;function toast(t,kind,undoId){let b=document.getElementById('al-toast');if(!b){b=document.createElement('div');b.id='al-toast';b.setAttribute('role','status');b.setAttribute('aria-live','polite');document.body.appendChild(b)}
+    clearTimeout(toastT);if(!t){b.className='';return}
+    b.innerHTML=`<span>${esc(t)}</span>${undoId?`<button type="button" class="undo" data-undo="${esc(undoId)}">Geri al</button>`:''}`;b.className='on'+(kind==='err'?' err':'');
+    toastT=setTimeout(()=>{b.className=''},kind==='err'?8000:5000)}
   // metal alarms live in sapan/metal (gece.js keys them XAU/XAG/XPT), not in sapan/alarm (OT-11)
   const METAL_TV={'OANDA:XAUUSD':'XAU','OANDA:XAGUSD':'XAG','OANDA:XPTUSD':'XPT'};
   // 📝 badge of the Telegram notes about this row (window.__notRozet in the main script)
@@ -2730,7 +2740,7 @@ render();start();
     let el=document.getElementById('sp-metal');if(!el){anchor.insertAdjacentHTML('afterend','<div class="report" id="sp-metal"></div><div class="report" id="sp-alarm"></div>');el=document.getElementById('sp-metal')}
     const ti=`<span class="ti" data-tip="Sapan'ın 4 saatlik kuralının günlük mumdaki hali (CHoCH). Yukarı dönüş: düşüşteyken son alt tepenin üstünde ilk kapanış. Aşağı dönüş: yükselişteyken son yüksek dibin altında ilk kapanış. Turuncu kesik çizgi beklenen dönüş seviyesi, çubuk ne kadar yaklaştığı. Dönüş olunca gece görevi (03:20) telefona bildirim gönderir. Geçmiş testte tahmin gücü zayıf; kâğıt işlem açılmaz."></span>`;
     el.innerHTML=`<div class="report-head"><span class="eyebrow">Altın & gümüş dönüş${ti}</span>${M?yas(M.ts,M.tarih,'Metaller'):''}</div>`+(M&&M.metaller?`<div class="mt3">${['XAU','XAG','XPT'].filter(k=>M.metaller[k]).map(k=>kart(M.metaller[k])).join('')}</div>`:'<p class="note">İlk veri gece görevinden gelir (her gece 03:20).</p>');
-    const al=document.getElementById('sp-alarm'),R=(A&&A.metaller)||{},MM=(M&&M.metaller)||{};const ids=Object.keys(AL).filter(id=>AL[id]&&AL[id].aktif!==false).sort();
+    const al=document.getElementById('sp-alarm'),R=(A&&A.metaller)||{},MM=(M&&M.metaller)||{};const ids=Object.keys(AL).filter(id=>AL[id]&&AL[id].aktif!==false&&!gone.has(id)).sort();
     const val=(al.querySelector('input')||{}).value||'';
     const yuk=yukleniyor();al.classList.toggle('yuk',yuk);
     // sorted by distance; alarms more than %20 from their level fold into one line (UX P1). The add box sits on top with its
@@ -2755,14 +2765,18 @@ render();start();
   let alarmT=null;function alarmTetik(){if(alarmT)return;alarmT=setTimeout(async()=>{alarmT=null;window.__alarmReqAt=new Date().toISOString();
     try{const m=await window.claude.use('mcp');if(m)await m.callTool('Claude Code Remote','fire_trigger',{trigger_id:'trig_015iHE3zbB854bijEoieuGMG',text:'mod: alarm'},{cache:false})}catch(_){msg='Alarm kaydedildi; grafik gece görevinde (03:20) gelir.'}draw()},60e3)}
   document.addEventListener('click',async e=>{const b=e.target.closest('#sp-alarm [data-rm]');if(!b||!db)return;e.preventDefault();e.stopPropagation();const id=b.dataset.rm;
-    clearTimeout(armT);if(armRm!==id){armRm=id;draw();armT=setTimeout(()=>{if(armRm===id){armRm=null;draw()}},4000);return}
-    armRm=null;const prev=AL[id]?{...AL[id]}:null;
+    clearTimeout(armT);if(armRm!==id){armRm=id;rmErr=null;draw();armT=setTimeout(()=>{if(armRm===id){armRm=null;draw()}},4000);return}
+    armRm=null;rmErr=null;const prev=AL[id]?{...AL[id]}:null,ad=(prev&&prev.tv)||id;
+    // the card leaves at once; it comes back with the reason if the write fails
+    gone.add(id);msg=ad+' siliniyor…';draw();
     // soft delete: the night job skips aktif:false; the document stays so 'Geri al' can restore it exactly
-    try{await db.doc('alarmlar/'+id).update({aktif:false,silindi:new Date().toISOString()});msg=((prev&&prev.tv)||id)+' silindi.';
-      if(prev){undo={id,doc:prev,until:Date.now()+5000};setTimeout(()=>{if(undo&&undo.id===id&&Date.now()>=undo.until){undo=null;draw()}},5000)}}
-    catch(err){msg='Silinemedi: '+(err.code||err.message||'')}draw()},true);
-  document.addEventListener('click',async e=>{const b=e.target.closest('#sp-alarm [data-undo]');if(!b||!db||!undo)return;e.preventDefault();e.stopPropagation();const u=undo;undo=null;
-    try{await db.doc('alarmlar/'+u.id).set(u.doc);msg=(u.doc.tv||u.id)+' geri alındı.'}catch(err){undo=u;msg='Geri alınamadı: '+(err.code||err.message||'')}draw()},true);
+    try{await db.doc('alarmlar/'+id).update({aktif:false,silindi:new Date().toISOString()});msg=ad+' silindi.';if(AL[id])AL[id]={...AL[id],aktif:false};
+      if(prev){undo={id,doc:prev,until:Date.now()+5000};setTimeout(()=>{if(undo&&undo.id===id&&Date.now()>=undo.until){undo=null;draw()}},5000)}
+      toast(ad+' silindi.','ok',prev?id:null)}
+    catch(err){const t='Silinemedi: '+(err.message||err.code||'');msg=t;rmErr={id,t};toast(t,'err')}
+    finally{gone.delete(id)}draw()},true);
+  document.addEventListener('click',async e=>{const b=e.target.closest('#sp-alarm [data-undo],#al-toast [data-undo]');if(!b||!db||!undo)return;e.preventDefault();e.stopPropagation();const u=undo;undo=null;toast('');
+    try{await db.doc('alarmlar/'+u.id).set(u.doc);msg=(u.doc.tv||u.id)+' geri alındı.';toast(msg,'ok')}catch(err){undo=u;msg='Geri alınamadı: '+(err.message||err.code||'');toast(msg,'err')}draw()},true);
   const PINE="//@version=5\n// Sapan DÖNÜŞ alarmı (CHoCH) — panelin \"Altın & gümüş dönüş\" kartı ve gece görevindeki metal.js ile AYNI kural.\n// TradingView'ın kendi sunucularında çalışır: yapay zekâ ya da Claude gerekmez, token harcamaz, bildirim anında gelir.\n// Kurulum: Pine Editor → bu kodu yapıştır → \"Grafiğe ekle\". Sonra Alarm (saat simgesi) → Koşul: \"Sapan dönüş\" →\n//          \"Any alert() function call\" → Sıklık: \"Once per bar close\" → Bildirim: \"Uygulamaya bildirim gönder\". Her sembol için bir alarm.\n// Kural (günlük grafikte kullan):\n//   YUKARI DÖNÜŞ: fiyat düşüşteyken (60 günlük zirveden ≥ %8 aşağıda ya da EMA50 altında) son onaylı alt tepenin (3+3 mum salınım tepesi) üstünde ilk kapanış.\n//   AŞAĞI DÖNÜŞ:  fiyat yükselişteyken (EMA50 üstünde ve 60 günlük zirveye ≤ %5) son onaylı yüksek dibin altında ilk kapanış.\n// Not: 2007'den beri altın/gümüş/platin testinde tahmin gücü zayıf çıktı; izleme amaçlıdır, gerçek emir değildir.\nindicator(\"Sapan dönüş\", overlay = true)\nk       = input.int(3, \"Salınım mum sayısı (her iki yan)\", minval = 1)\ndd      = input.float(8.0, \"Düşüş: zirveden en az %\", step = 0.5)\nyakin   = input.float(5.0, \"Yükseliş: zirveye en çok %\", step = 0.5)\npencere = input.int(60, \"Zirve penceresi (mum)\", minval = 10)\n\ne50   = ta.ema(close, 50)\nph    = ta.pivothigh(high, k, k)\npl    = ta.pivotlow(low, k, k)\nvar float sonTepe  = na\nvar int   sonTepeI = na\nvar float sonDip   = na\nvar int   sonDipI  = na\nif not na(ph)\n    sonTepe  := ph\n    sonTepeI := bar_index - k\nif not na(pl)\n    sonDip  := pl\n    sonDipI := bar_index - k\n\nzirve    = ta.highest(high, pencere)[1]\ndusus    = close[1] < e50[1] or close[1] <= zirve * (1 - dd / 100)\nyukselis = close[1] > e50[1] and close[1] >= zirve * (1 - yakin / 100)\n\nvar int kullT = na\nvar int kullD = na\nyukari = dusus and not na(sonTepe) and sonTepe < zirve and close > sonTepe and close[1] <= sonTepe and (na(kullT) or sonTepeI != kullT)\nasagi  = yukselis and not na(sonDip) and close < sonDip and close[1] >= sonDip and (na(kullD) or sonDipI != kullD)\nif yukari\n    kullT := sonTepeI\nif asagi\n    kullD := sonDipI\n\n// beklenen dönüş seviyeleri (grafikte kesik çizgi)\nbekYukari = dusus and not na(sonTepe) and sonTepe < zirve and close <= sonTepe ? sonTepe : na\nbekAsagi  = yukselis and not na(sonDip) and close >= sonDip ? sonDip : na\nplot(bekYukari, \"Yukarı dönüş seviyesi\", color = color.new(color.orange, 0), style = plot.style_linebr, linewidth = 2)\nplot(bekAsagi,  \"Aşağı dönüş seviyesi\",  color = color.new(color.red, 0),    style = plot.style_linebr, linewidth = 2)\nplot(e50, \"EMA50\", color = color.new(color.blue, 50))\nplotshape(yukari, \"Yukarı dönüş\", shape.triangleup,   location.belowbar, color.green, size = size.small, text = \"▲\")\nplotshape(asagi,  \"Aşağı dönüş\",  shape.triangledown, location.abovebar, color.red,   size = size.small, text = \"▼\")\n\nif yukari\n    alert(syminfo.ticker + \": ▲ yukarı dönüş — \" + str.tostring(sonTepe, format.mintick) + \" üstünde kapanış (stop \" + str.tostring(sonDip, format.mintick) + \")\", alert.freq_once_per_bar_close)\nif asagi\n    alert(syminfo.ticker + \": ▼ aşağı dönüş — \" + str.tostring(sonDip, format.mintick) + \" altında kapanış\", alert.freq_once_per_bar_close)\nalertcondition(yukari, \"Yukarı dönüş\", \"{{ticker}} yukarı dönüş (Sapan)\")\nalertcondition(asagi,  \"Aşağı dönüş\",  \"{{ticker}} aşağı dönüş (Sapan)\")\n";
   document.addEventListener('click',async e=>{const b=e.target.closest('#pine-kopya');if(!b)return;e.stopPropagation();try{await navigator.clipboard.writeText(PINE);b.textContent='Kopyalandı ✓'}catch(_){const t=document.createElement('textarea');t.value=PINE;document.body.appendChild(t);t.select();try{document.execCommand('copy');b.textContent='Kopyalandı ✓'}catch(__){b.textContent='Kopyalanamadı'}t.remove()}},true);
   (async()=>{try{db=await (window.claude&&window.claude.use?window.claude.use('db'):null);if(!db)return;
