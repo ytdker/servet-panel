@@ -200,7 +200,7 @@
   }
   function fireTrigger(a) {
     var t = TRIG[a && a.trigger_id]; if (!t) return Promise.reject(err('bilinmeyen görev'));
-    var inputs = t.wf === 'yenile.yml' ? { mod: /alarm/.test(String(a.text || '')) ? 'alarm' : 'tam' } : {};
+    var inputs = t.wf === 'yenile.yml' ? { mod: /alarm/.test(String(a.text || '')) ? 'alarm' : 'tam' } : t.wf === 'gece.yml' ? { zorla: true } : {};
     return gh('POST', repoPath() + '/actions/workflows/' + t.wf + '/dispatches', { ref: cfg.branch || 'main', inputs: inputs }).then(function (r) {
       if (r.status !== 204 && !r.ok) throw err('HTTP ' + r.status, 'Görev başlatılamadı (HTTP ' + r.status + ')');
       fastUntil = Date.now() + FAST_FOR; schedule(); return { payload: { ok: true, workflow: t.wf } };
