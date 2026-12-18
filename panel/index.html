@@ -878,8 +878,14 @@ function drawBuAy(planDisi){const el=$('#buayk-l'),te=$('#buayk-t');if(!el)retur
   // amounts rest on an unpriced holding: '~' in front, the reason in the tip (plan_ozet.eksik, kademe.parca_eksik, bu_ay.eksik_ile)
   const eks=(o.eksik||[]).map(String),yak=eks.length||kd.parca_eksik||b.eksik_ile,yakT=yak?`Fiyatı olmayan varlık var${eks.length?': '+eks.join(', '):''}; tutar yaklaşık. `:'',tl=x=>(yak?'~':'')+'₺'+fmt(x);
   const rows=[];
-  // 1 · plan lines: one checkbox row each; metals get 'Yaptım' (prefilled quick entry) and the kademe progress underneath
-  L.forEach(x=>{const k=poKova(x.kova),met=k==='altin',ad=met?(MET_AD[x.sym]||'altın'):poAd(x);
+  // a metal line the evening plan still shows open, but whose AL records saved since the month start (same rule as plan.js:
+  // metal trades of that metal, sum tutar_usd ≥ usd − max(2, 10 %)) already cover it: ticked now, plan.js confirms it tonight
+  const metOf=s=>/^XAG/.test(s||'')?'XAG':s==='XPT'?'XPT':'XAU',isMet=i=>i&&(i.kova==='altin'||['XAU','XAUF','XAG','XAGF','XPT','TTA'].includes(i.sym));
+  const yerel=x=>{if(x.yapildi||poKova(x.kova)!=='altin'||!b.bas)return false;const m=x.sym||'XAU';
+    const u=Object.values(S.islem||{}).reduce((s,i)=>s+(i&&i.tip==='AL'&&i.tarih>=b.bas&&isMet(i)&&metOf(i.sym)===m?(+i.tutar_usd||0):0),0);
+    return u>=x.usd-Math.max(2,0.1*x.usd)};
+  let nYerel=0;
+  L.forEach(x=>{if(yerel(x)){x={...x,yapildi:true,yerel:true};nYerel++}const k=poKova(x.kova),met=k==='altin',ad=met?(MET_AD[x.sym]||'altın'):poAd(x);
     const what=met?`${ad.charAt(0).toUpperCase()+ad.slice(1)} al · <b class="mono">${tl(x.tl)}</b>${x.gram!=null?` <small>(~${fmt(x.gram,1)} gr)</small>`:''} · İşCep`
       :k==='spx'&&!x.arac?`ABD hisse için biriktir · <b class="mono">$${fmt(x.usd)}</b>`:k==='usd_faiz'?`Dolar faizine yatır · <b class="mono">$${fmt(x.usd)}</b>`:`${esc(ad)} al · <b class="mono">$${fmt(x.usd)}</b>${x.arac?' ('+esc(x.arac)+')':''}`;
     let sub='';if(met&&kd.durum==='aktif'){const hz=Object.keys(kd.hizlanma||{}).filter(m=>kd.hizlanma[m]&&kd.parca&&kd.parca[m]>=1);
@@ -887,7 +893,7 @@ function drawBuAy(planDisi){const el=$('#buayk-l'),te=$('#buayk-t');if(!el)retur
       const kt=`Metal eksiği ${tgun(kd.bas_tarih)} günü bir kez sabitlendi: toplam $${fmt(kd.toplam_usd)}. Her ay ¼'ü alınır, 4. ay kalanın hepsi. Bu ay $${fmt(kd.alinan_usd||0)} / $${fmt(kd.bu_ay_usd||0)} alındı; geriye $${fmt(kd.kalan_usd??kd.toplam_usd)} kaldı. Bu ayın bölüşümü: ${par||'—'}.`+(hz.length?` ${hz.map(m=>MET_AD[m]).join(', ')} kendi 60 günlük zirvesinin %10'dan fazla altında: bu ay 2 parça.`:'')+' Test (2007→, makas ve $ faizi dahil): toplu alıma göre ortalamada +0,9 puan; en kötü durum %−28,8 → %−26,7.';
       sub=`<span class="tl" data-tip="${esc(kt)}">Kademe ${kd.ay_no||1}/4 · kalan $${fmt(kd.kalan_usd??kd.toplam_usd)}</span>${hz.length?` · <span class="tl" data-tip="${esc(hz.map(m=>MET_AD[m]).join(', ')+' kendi 60 günlük zirvesinin %10\'dan fazla altında; kural o ay 2 parça alır.')}">zirveden %10+ aşağı → 2 parça</span>`:''}${kd.makas_uyari?` · <span class="tl warn" data-tip="Bankanın alış-satış farkı (makas) %5'i geçti. Hafta içi 10:00–17:00 arasında makas genelde daralır; o saatte al.">makas yüksek</span>`:''}`}
     const pre=met&&x.gram!=null&&x.tl?`${String(fmt(x.gram,2))} gram ${MET_AD[x.sym]||'altın'} ${fmt(x.tl/x.gram,0)} TL`:'';
-    rows.push(`<div class="td${x.yapildi?' done':''}"><i class="cb" aria-hidden="true"></i><div class="tx"><div class="tl1" data-tip="${esc(yakT+poTip(x))}">${what}${x.yapildi?' <span class="ok">✓</span>':''}</div>${sub?`<div class="tl2">${sub}</div>`:''}</div>${!x.yapildi&&pre?`<button type="button" class="btn ghost sm" data-yap="${esc(pre)}" data-tipact data-tip="Alımı yaptıysan: hızlı giriş kutusu bu satırla açılır. Gramı ve ödediğin gram fiyatını düzelt, sonra Çöz → Kaydet.">Yaptım</button>`:''}</div>`)});
+    rows.push(`<div class="td${x.yapildi?' done':''}"><i class="cb" aria-hidden="true"></i><div class="tx"><div class="tl1" data-tip="${esc(yakT+poTip(x)+(x.yerel?' Alım kaydı girildi; akşam 19:15 görevi kesinleştirir.':''))}">${what}${x.yapildi?' <span class="ok">✓</span>':''}</div>${sub?`<div class="tl2">${sub}</div>`:''}</div>${!x.yapildi&&pre?`<button type="button" class="btn ghost sm" data-yap="${esc(pre)}" data-tipact data-tip="Alımı yaptıysan: hızlı giriş kutusu bu satırla açılır. Gramı ve ödediğin gram fiyatını düzelt, sonra Çöz → Kaydet.">Yaptım</button>`:''}</div>`)});
   // 2 · pooled buys (ABD, gold): money waits in $ faiz until the threshold
   if(ab&&!L.some(x=>poKova(x.kova)==='spx'))rows.push(`<div class="td info"><i class="cb" aria-hidden="true"></i><div class="tx"><div class="tl1" data-tip="ABD hissesi için biriken para $ faiz hesabında bekler; eşiği geçince tek seferde VOO alınır (komisyon payı küçük kalsın).">ABD hisse: $${fmt(ab.esik)} birikince alınır <small>(şu an $${fmt(ab.usd)})</small></div></div></div>`);
   if(alb&&alb.esik)rows.push(`<div class="td info"><i class="cb" aria-hidden="true"></i><div class="tx"><div class="tl1" data-tip="Küçük altın alımları birikir; eşiği geçince tek seferde alınır (makas ve komisyon payı küçük kalsın).">Altın: $${fmt(alb.esik)} birikince alınır <small>(şu an $${fmt(alb.usd||0)})</small></div></div></div>`);
@@ -900,8 +906,8 @@ function drawBuAy(planDisi){const el=$('#buayk-l'),te=$('#buayk-t');if(!el)retur
   const pay=planDisi??pd.pay,th=[50,30,10].find(t=>pay>t),key={50:'p50_ay',30:'p30_ay',10:'p10_ay'}[th],ay=key?pd[key]:null;
   const l3tip=`Yalnız yeni parayla, satış yapmadan, bugünkü fiyatlarla: plan dışı %50'ye ${pd.p50_ay??'?'} ay, %30'a ${pd.p30_ay??'?'} ay, %10'a ${pd.p10_ay??'?'} ayda iner. Satarsan ne olacağı Kovalar › Plan dışı satırında.`;
   if(th)rows.push(`<div class="td info"><i class="cb" aria-hidden="true"></i><div class="tx"><div class="tl1" data-tip="${esc(l3tip)}">${ay==null?`Plan dışı %${fmt(pay,0)} ne zaman %${th}${ekYe(th)} iner? <a href="#plan-h" data-plan="1">Aylık tutarını yaz ›</a>`:`Plan dışı %${fmt(pay,0)} → %${th}: ~${ay} ay`}</div></div></div>`);
-  const n=(b.yapildi||[])[0]||0,m=(b.yapildi||[])[1]||L.length;
-  if(b.durum==='tamam')rows.unshift(`<div class="td done"><i class="cb" aria-hidden="true"></i><div class="tx"><div class="tl1">Bu ay tamam ✓</div></div></div>`);
+  const n=((b.yapildi||[])[0]||0)+nYerel,m=(b.yapildi||[])[1]||L.length;
+  if(b.durum==='tamam'||(m&&n>=m))rows.unshift(`<div class="td done"><i class="cb" aria-hidden="true"></i><div class="tx"><div class="tl1">Bu ay tamam ✓</div></div></div>`);
   if(!L.length&&b.durum==='yeni_para_yok'&&!rows.length)rows.push(`<div class="td done"><i class="cb" aria-hidden="true"></i><div class="tx"><div class="tl1" data-tip="Bu ay için yeni para girilmedi ve bekleyen kademe yok.">Bu ay yapılacak bir şey yok · sonraki kontrol bu akşam 19:15</div></div></div>`);
   if(m)te.insertAdjacentHTML('beforeend',` <span class="pill ${n>=m?'good':'info'} bk-n" data-tip="Bu ayın plan satırlarından kaçı yapıldı. Alım ya da para yatırma kaydını girince tik düşer; aynı ay yeni öneri çıkmaz.">${n}/${m} yapıldı</span>`);
   el.innerHTML=rows.join('')||'<div class="td done"><i class="cb" aria-hidden="true"></i><div class="tx"><div class="tl1">Bu ay yapılacak bir şey yok · sonraki kontrol bu akşam 19:15</div></div></div>';
