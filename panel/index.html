@@ -584,18 +584,12 @@ body::before{background:var(--bar)}
 
 </style>
 
-<div id="minibar" aria-hidden="true"><span class="mt">$—</span><span class="md"></span></div><div class="brandbar"><div class="in"><span class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 3.5 12 12.5 19 3.5" stroke="var(--accent-2)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12.5V21" stroke="var(--accent-2)" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="6.2" r="1.9" fill="var(--brand-ink)"/></svg><span class="mt">Sapan</span><small>özel varlık masası</small></span><div class="switch" role="tablist" aria-label="Modüller"><span class="ind" aria-hidden="true"></span><button type="button" role="tab" data-view="servet" aria-selected="true">Servet</button><button type="button" role="tab" data-view="sapan" aria-selected="false">Sapan</button></div><a class="chat" href="https://claude.ai/code/project/chan_012XRbanox1HJaTioLC2oDLu" target="_blank" rel="noopener" title="Claude · Servet projesi" aria-label="Claude · Servet projesi"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></a><a class="chat" href="https://t.me/servet_bro_bot" target="_blank" rel="noopener" title="Telegram · Servet botu" aria-label="Telegram · Servet botu"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 4 3.5 10.8c-.8.3-.8 1.4 0 1.6l4.3 1.4 1.7 5.2c.2.6 1 .8 1.4.3l2.4-2.3 4.4 3.2c.6.4 1.4.1 1.6-.6L22 5.2c.2-.8-.5-1.5-1-1.200z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m8 13.6 9-6.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a></div></div>
+<div id="minibar" aria-hidden="true"><span class="mt">$—</span><span class="md"></span></div><div class="brandbar"><div class="in"><span class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 3.5 12 12.5 19 3.5" stroke="var(--accent-2)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12.5V21" stroke="var(--accent-2)" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="6.2" r="1.9" fill="var(--brand-ink)"/></svg><span class="mt">Sapan</span><small>özel varlık masası</small></span><span class="bsp"></span><a class="chat cl" href="https://claude.ai/code/project/chan_012XRbanox1HJaTioLC2oDLu" target="_blank" rel="noopener" title="Claude · Servet projesi" aria-label="Claude · Servet projesi"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></a><a class="chat" href="https://t.me/servet_bro_bot" target="_blank" rel="noopener" title="Telegram · Servet botu" aria-label="Telegram · Servet botu"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 4 3.5 10.8c-.8.3-.8 1.4 0 1.6l4.3 1.4 1.7 5.2c.2.6 1 .8 1.4.3l2.4-2.3 4.4 3.2c.6.4 1.4.1 1.6-.6L22 5.2c.2-.8-.5-1.5-1-1.200z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m8 13.6 9-6.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a></div></div>
 <main id="view-servet" class="view">
 <div class="wrap">
 <header>
   <div class="hd"><div><h1>Servet Paneli</h1><div class="sub"><span id="asof">Dolar bazında · yükleniyor…</span> <span id="canli-msg"></span></div><div class="sub">Altı noktalı yazılara ve <span class="ti" data-tip="Böyle: dokununca ya da üzerine gelince açıklaması çıkar. Kapatmak için boş bir yere dokun."></span> işaretine dokun: açıklaması çıkar.</div></div></div>
   <div class="links"><a href="#sapan" data-go="sapan">📈 Sapan</a><a href="https://claude.ai/code/project/chan_012XRbanox1HJaTioLC2oDLu" target="_blank" rel="noopener">💬 Claude sohbeti</a></div>
-  <nav role="tablist">
-    <button role="tab" data-tab="ozet" aria-selected="true">Özet</button>
-    <button role="tab" data-tab="islemler" aria-selected="false">İşlemler</button>
-    <button role="tab" data-tab="sapan" aria-selected="false" hidden>Sapan</button>
-    <button role="tab" data-tab="kurallar" aria-selected="false">Kurallar</button>
-  </nav>
 </header>
 
 <section class="tab on" id="tab-ozet">
@@ -769,6 +763,14 @@ ETH tamamını sattım 425 dolar"></textarea>
 </div>
 </main>
 
+<!-- one menu for the whole app (simplify, 18 Dec 2026): replaces the Servet/Sapan switch, the Servet tabs and the Sapan chips -->
+<nav id="botnav" role="tablist" aria-label="Bölümler">
+  <button type="button" role="tab" data-view="servet" data-tab="ozet" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Özet</span></button>
+  <button type="button" role="tab" data-view="servet" data-tab="islemler" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>İşlemler</span></button>
+  <button type="button" role="tab" data-view="sapan" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 17l5-5 4 3 7-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Sapan</span></button>
+  <button type="button" role="tab" data-view="servet" data-tab="kurallar" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Ayarlar</span></button>
+</nav>
+
 <script>
 document.documentElement.lang='tr';
 (function(){
@@ -895,7 +897,7 @@ function drawBuAy(planDisi){const el=$('#buayk-l'),te=$('#buayk-t');if(!el)retur
   if(kd.not&&kd.durum!=='aktif')rows.push(`<div class="td warn"><i class="cb" aria-hidden="true"></i><div class="tx"><div class="tl1" data-tip="${esc('Kademeli metal alımı bu ay hesaplanamadı: '+kd.not+'. Eksik fiyat gelince akşam görevi yeniden hesaplar; ↻ ile fiyatları çekebilirsin.')}">Kademe bekliyor · ${esc(String(kd.not).split('·')[0].trim())}</div></div></div>`);
   else if(kd.durum==='bitti'||kd.hedefte)rows.push(`<div class="td done"><i class="cb" aria-hidden="true"></i><div class="tx"><div class="tl1">${kd.hedefte?'Metal payı hedefte · kademe gerekmiyor':'Kademeli alım tamamlandı (4/4)'}</div></div></div>`);
   // 5 · when plan dışı falls below the next threshold (needs the monthly amount)
-  const pay=pd.pay??planDisi,th=[50,30,10].find(t=>pay>t),key={50:'p50_ay',30:'p30_ay',10:'p10_ay'}[th],ay=key?pd[key]:null;
+  const pay=planDisi??pd.pay,th=[50,30,10].find(t=>pay>t),key={50:'p50_ay',30:'p30_ay',10:'p10_ay'}[th],ay=key?pd[key]:null;
   const l3tip=`Yalnız yeni parayla, satış yapmadan, bugünkü fiyatlarla: plan dışı %50'ye ${pd.p50_ay??'?'} ay, %30'a ${pd.p30_ay??'?'} ay, %10'a ${pd.p10_ay??'?'} ayda iner. Satarsan ne olacağı Kovalar › Plan dışı satırında.`;
   if(th)rows.push(`<div class="td info"><i class="cb" aria-hidden="true"></i><div class="tx"><div class="tl1" data-tip="${esc(l3tip)}">${ay==null?`Plan dışı %${fmt(pay,0)} ne zaman %${th}${ekYe(th)} iner? <a href="#plan-h" data-plan="1">Aylık tutarını yaz ›</a>`:`Plan dışı %${fmt(pay,0)} → %${th}: ~${ay} ay`}</div></div></div>`);
   const n=(b.yapildi||[])[0]||0,m=(b.yapildi||[])[1]||L.length;
@@ -1517,14 +1519,14 @@ render();start();
 <script>
 // modül geçişi: Servet ⇄ Sapan, sayfa yenilenmeden
 (function(){
-  const sw=document.querySelector('.switch'),ind=sw.querySelector('.ind'),btns=[...sw.querySelectorAll('button')];
+  const sw=document.getElementById('botnav'),btns=[...sw.querySelectorAll('button')];
   const views={servet:document.getElementById('view-servet'),sapan:document.getElementById('view-sapan')};
   let cur=null;
-  function moveInd(b){ind.style.width=b.offsetWidth+'px';ind.style.transform=`translateX(${b.offsetLeft-3}px)`}
   function go(v,anim){
     if(!views[v])v='servet'; if(v===cur)return;
-    btns.forEach(b=>b.setAttribute('aria-selected',String(b.dataset.view===v)));
-    moveInd(btns.find(b=>b.dataset.view===v));
+    // Servet buttons follow the open tab (showTab); in Sapan only the Sapan button is on
+    const on=(document.querySelector('#view-servet section.tab.on')||{}).id;
+    btns.forEach(b=>b.setAttribute('aria-selected',String(v==='sapan'?b.dataset.view==='sapan':'tab-'+b.dataset.tab===on)));
     Object.entries(views).forEach(([k,el])=>{el.hidden=k!==v;el.classList.remove('enter','fl','fr');el.style.transform='';el.style.opacity=''});
     if(anim){void views[v].offsetWidth;views[v].classList.add('enter');if(anim==='l'||anim==='r')views[v].classList.add(anim==='l'?'fl':'fr');window.scrollTo({top:0,behavior:'instant'in document.documentElement.style?'instant':'auto'})}
     cur=v; document.title=v==='sapan'?'Sapan Günlüğü':'Servet Paneli';
@@ -1533,10 +1535,9 @@ render();start();
   }
   btns.forEach(b=>b.addEventListener('click',()=>go(b.dataset.view,true)));
   document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-go]');if(a){e.preventDefault();go(a.dataset.go,true)}});
-  addEventListener('resize',()=>moveInd(btns.find(b=>b.getAttribute('aria-selected')==='true')));
   // parmakla sağa/sola kaydırınca modül değiştir
   const ORD=['servet','sapan'];let sx=0,sy=0,st=0,act=false,lock=null;
-  const skip=t=>t.closest('input,textarea,select,#src-sh,#tipbox,.switch,#hist-chart,svg.ch,.chw,.hc')||[...(function*(e){for(;e&&e!==document.body;e=e.parentElement)yield e})(t)].some(e=>e.scrollWidth>e.clientWidth+2&&/(auto|scroll)/.test(getComputedStyle(e).overflowX));
+  const skip=t=>t.closest('input,textarea,select,#src-sh,#tipbox,#botnav,#hist-chart,svg.ch,.chw,.hc')||[...(function*(e){for(;e&&e!==document.body;e=e.parentElement)yield e})(t)].some(e=>e.scrollWidth>e.clientWidth+2&&/(auto|scroll)/.test(getComputedStyle(e).overflowX));
   addEventListener('touchstart',e=>{const t0=e.touches[0];if(e.touches.length!==1||skip(e.target)||(t0.clientX>24&&t0.clientX<innerWidth-24)){act=false;return}const t=t0;sx=t.clientX;sy=t.clientY;st=Date.now();act=true;lock=null},{passive:true});
   addEventListener('touchmove',e=>{if(!act)return;const t=e.touches[0],dx=t.clientX-sx,dy=t.clientY-sy;
     if(lock===null&&(Math.abs(dx)>10||Math.abs(dy)>10))lock=Math.abs(dx)>Math.abs(dy)*1.3?'x':'y';
@@ -1548,8 +1549,7 @@ render();start();
     if(nx&&(Math.abs(dx)>innerWidth*.28||(v>.45&&Math.abs(dx)>40))){go(nx,dx<0?'l':'r')}
     else{el.classList.add('snap');el.style.transform='';el.style.opacity='';setTimeout(()=>el.classList.remove('snap'),240)}},{passive:true});
   let v0=(location.hash||'').slice(1); if(v0!=='sapan'&&v0!=='servet'){try{v0=localStorage.getItem('sp-view')||'servet'}catch(e){v0='servet'}}
-  ind.style.transition='none'; go(v0,false); requestAnimationFrame(()=>{ind.style.transition=''});
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>moveInd(btns.find(b=>b.getAttribute('aria-selected')==='true')));
+  go(v0,false);
 })();
 </script>
 <script>
@@ -2070,7 +2070,7 @@ render();start();
       if((v>1.2&&o[1]-y>50)||upSum>1200)B.classList.remove('hh');if((v>1.2&&o[1]-y>50)||upSum>600)B.classList.add('hs')}
     if(Math.abs(dy)>2)last=scrollY}
   addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});setInterval(()=>{if(!tick)smp=smp.filter(x=>performance.now()-x[0]<=160)},500);
-  document.addEventListener('click',e=>{if(e.target.closest('.switch button'))B.classList.remove('hh')});
+  document.addEventListener('click',e=>{if(e.target.closest('#botnav button'))B.classList.remove('hh')});
 })();
 </script>
 <script>
@@ -3043,3 +3043,79 @@ details.far>summary{list-style:none;cursor:pointer;display:flex;flex-direction:c
 details.far>summary::-webkit-details-marker{display:none}details.far>summary .note{font:500 11.5px var(--f-body);color:var(--ink-3)}
 details.far>.mt3{padding:0 8px 8px}
 </style>
+<script>
+// ===== Simplify (18 Dec 2026): Özet answers three questions on one screen (how much, what to do this month, buckets vs target);
+// everything else is one tap away in folded rows. Sapan keeps today, open trades and alarms; history and rules fold.
+// Nodes are moved, not rebuilt: every id and every render function stays as it was.
+(function(){
+  const $=id=>document.getElementById(id);
+  const h2Before=el=>{const p=el&&el.previousElementSibling;return p&&p.tagName==='H2'?p:null};
+  // a folded row: the section's own heading (tip, controls) is the summary, the content follows
+  function fold(id,head,label,tip,nodes){const d=document.createElement('details');d.className='ozf';d.id=id;
+    const sm=document.createElement('summary');
+    if(head){if(label&&head.firstChild&&head.firstChild.nodeType===3)head.firstChild.nodeValue=label;sm.appendChild(head)}
+    else sm.innerHTML=`<h2 class="h-act"><span class="tl" data-tip="${tip}">${label}</span></h2>`;
+    d.appendChild(sm);nodes.filter(Boolean).forEach(n=>d.appendChild(n));return d}
+  const T=$('tab-ozet'),g=T&&T.querySelector(':scope>.grid'),bk=$('buayk'),kp=$('kova-p'),kd=$('kademe-k'),hc=$('hist-chart'),vt=$('var-tbl'),dtl=$('dtl'),ay=$('ay-d');
+  if(T&&g&&bk&&kp){
+    const kh=h2Before(kp),vp=vt&&vt.closest('.panel'),vh=h2Before(vp),hh=h2Before(hc),dh=h2Before(dtl);
+    // the three side cards (cost basis, plan dışı, this month's money) leave the top grid
+    const g2=document.createElement('div');g2.className='grid ozg';[...g.children].slice(1).forEach(n=>g2.appendChild(n));
+    const more=document.createElement('div');more.id='ozet-more';
+    more.append(
+      fold('oz-var',vh,null,'',[vp]),
+      fold('oz-getiri',hh,'Getiri ve kıyas','',[hc]),
+      fold('oz-kart',null,'Maliyet · plan dışı · bu ay','Alıştan beri kâr/zarar, plan dışı payı ve bu ayın para girişi. Dokununca açılır.',[g2]),
+      dh?fold('oz-dtl',dh,null,'',[dtl]):null);
+    [...more.children].forEach(n=>{if(!n)more.removeChild(n)});
+    bk.after(kh||kp);(kh||kp).after(kp);kp.after(kd||document.createTextNode(''));
+    (kd||kp).after(more);if(ay)more.after(ay);
+  }
+  // Sapan: the week, rule table, report history, archive and glossary under one row
+  const sp=['sp-review','sp-cmp','sp-histsec','sp-arsiv','sp-sozluk'].map($).filter(Boolean);
+  if(sp.length){const d=fold('sp-more',null,'Hafta, kurallar ve geçmiş','Haftalık değerlendirme, kural karşılaştırması, rapor geçmişi, emekli arşivi ve kural sözlüğü. Dokununca açılır.',[]);
+    sp[0].before(d);sp.forEach(n=>d.appendChild(n));
+    document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-arsiv]'))d.open=true},true)}
+  const ch=$('sp-chips');if(ch)ch.hidden=true;
+  // Ayarlar: the two links that left the brand strip
+  const K=$('tab-kurallar');
+  if(K){K.insertAdjacentHTML('afterbegin',`<div class="panel ayl"><button type="button" id="ay-src" data-tip="Her verinin nereden geldiği ve ne kadar taze olduğu. Buradan hepsini yeniden çekebilirsin.">Veri kaynakları<i aria-hidden="true">›</i></button><a href="https://claude.ai/code/project/chan_012XRbanox1HJaTioLC2oDLu" target="_blank" rel="noopener" data-tip="Bu projenin Claude sohbetini açar: soru sor, değişiklik iste.">Claude sohbeti<i aria-hidden="true">›</i></a></div>`);
+    $('ay-src').addEventListener('click',e=>{e.stopPropagation();const b=document.querySelector('.srcbtn[data-src]');if(b)b.click()})}
+  // a bottom-bar tap starts the section at its top
+  document.getElementById('botnav').addEventListener('click',e=>{if(e.target.closest('button'))window.scrollTo(0,0)});
+})();
+</script>
+<style>
+/* bottom bar: one menu, thumb reach; the page leaves room for it */
+#botnav{position:fixed;left:0;right:0;bottom:0;z-index:70;display:grid;grid-template-columns:repeat(4,1fr);padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+#botnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border:0;background:none;color:var(--ink-3);font:600 11.5px var(--f-body);cursor:pointer;border-radius:12px;position:relative}
+#botnav button svg{width:22px;height:22px}
+#botnav button[aria-selected="true"]{color:var(--accent)}
+#botnav button[aria-selected="true"]::before{content:'';position:absolute;top:0;left:30%;right:30%;height:2px;border-radius:2px;background:var(--accent)}
+#botnav .tbadge{position:absolute;top:6px;left:calc(50% + 6px)}
+body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+#al-toast{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+.brandbar .bsp{margin-left:auto}
+.brandbar .chat.cl,.brandbar .srcbtn[data-src]{display:none}
+/* folded rows on Özet and Sapan */
+details.ozf{margin-top:6px;border-top:1px solid var(--line)}
+details.ozf>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:48px}
+details.ozf>summary::-webkit-details-marker{display:none}
+details.ozf>summary h2{margin:0;flex:1;min-width:0}
+details.ozf>summary::after{content:'';width:7px;height:7px;border:solid var(--ink-2);border-width:0 2px 2px 0;transform:rotate(45deg);flex:none;margin-right:4px}
+details.ozf[open]>summary::after{transform:rotate(-135deg)}
+details.ozf[open]>summary{margin-bottom:10px}
+details.ozf:not([open])>summary .seg,details.ozf:not([open])>summary .pxbtn,details.ozf:not([open])>summary .per{display:none}
+#ozet-more{margin-top:14px}
+#ozet-more .ozg{grid-template-columns:1fr 1fr;gap:10px}
+#ozet-more .ozg>.panel{background:var(--surface);border-color:var(--line);color:var(--ink);padding:12px 14px}
+#ozet-more .ozg>.panel .hint,#ozet-more .ozg>.panel .big small{color:var(--ink-2)}#ozet-more .ozg>.panel .big{color:var(--ink);font-size:23px;margin:6px 0 2px}
+#ozet-more .ozg>.panel>.hint:first-child{color:var(--ink-3)}
+#ozet-more .ozg>.panel:nth-child(3){grid-column:1/-1}
+#sp-more{margin-top:18px}#sp-more>section,#sp-more>.report,#sp-more>details{margin-top:14px}
+/* Ayarlar: two plain rows */
+.ayl{display:flex;flex-direction:column;padding:4px 14px;margin-bottom:14px}
+.ayl>*{display:flex;align-items:center;justify-content:space-between;min-height:48px;border:0;background:none;color:var(--ink);font:600 14px var(--f-body);text-decoration:none;cursor:pointer;padding:0}
+.ayl>*+*{border-top:1px solid var(--line)}.ayl i{font-style:normal;color:var(--ink-3);font-size:18px}
+</style>
+<style>#sp-more>summary h2{font:600 11.5px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}</style>
