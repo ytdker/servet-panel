@@ -618,6 +618,7 @@ body::before{background:var(--bar)}
   <div class="panel" id="gelen-panel" hidden><div id="gelen-box"></div></div>
   <h2>Yeni işlem — yaz, ben çözeyim<span class="ti" data-tip="Alım-satımlarını düz yazıyla yaz, panel çözüp kaydeder. Her satır bir işlem. Önce &quot;Çöz&quot; ile kontrol et, sonra &quot;Kaydet&quot;."></span></h2>
   <div class="panel">
+    <div id="alinacak" hidden></div>
     <textarea id="hizli" rows="4" placeholder="Her satır bir işlem. Örnek:
 ASELS 100 lot 151,40 aldım (sistem)
 500 dolar BTC aldım
@@ -878,20 +879,26 @@ const usdS=(x,d)=>x==null||isNaN(x)?'—':Math.abs(x)<0.5?'±0':(x<0?'−':'+')+
 // quick entry prefilled from a plan row ('Yaptım'): the user checks the text, then Çöz → Kaydet
 window.__prefill=(txt,note)=>{const h=$('#hizli');if(!h)return;if(h.readOnly){window.__islemAc();return}   // a save is running
   if(!h.value.split('\n').some(l=>l.trim()===txt.trim()))h.value=(h.value.trim()?h.value.replace(/\s+$/,'')+'\n':'')+txt;window.__islemAc();h.focus({preventScroll:true});setMsg('#hizli-msg',note||'Satırı ödediğin gibi düzelt, sonra Çöz → Kaydet.','warn')};
+// this month's open buys inside the entry sheet: a tap writes the row into the box, ready to edit
+function alinacakCiz(A){const k=$('#alinacak');if(!k)return;const h=A.length?`<span class="tl" data-tip="Bu ayın planında henüz alınmayanlar. Dokununca satırı kutuya yazılır; aldığın adedi ve ödediğin tutarı düzeltip Çöz → Kaydet.">Bu ay alınacak</span><div>${A.map(x=>`<button type="button" data-yap="${esc(x.yaz)}"${x.usd?' data-yap-usd':''}>${esc(x.ad)} <b class="mono">${x.tut}</b></button>`).join('')}</div>`:'';
+  if(k.dataset.h!==h){k.dataset.h=h;k.innerHTML=h}k.hidden=!A.length}
 // 'Bu ay yapılacaklar' (UX IA block 2): plan_ozet lines with a checkbox and a 'Yaptım' shortcut, the kademe state, the
 // cash gap, and the plan-dışı path. The Dikkat chips (pending lines, data and job warnings) sit at the bottom of the same card.
-function drawBuAy(planDisi){const el=$('#buayk-l'),te=$('#buayk-t');if(!el)return;const o=planNow(),rn=$('#plandisi-not');
+function drawBuAy(planDisi){const el=$('#buayk-l'),te=$('#buayk-t');if(!el)return;const o=planNow(),rn=$('#plandisi-not');alinacakCiz([]);
   if(rn&&!rn.dataset.def)rn.dataset.def=rn.innerHTML;
   if(!o){te.textContent='';el.innerHTML=`<div class="bkl"><span class="tl" data-tip="${esc(PO_WAIT_TIP_T())}">${PO_WAIT_T()}</span></div>`;if(rn)rn.innerHTML=rn.dataset.def;return}
   const b=o.bu_ay,L=b.satirlar,ab=b.abd_birikim,alb=b.altin_birikim,kd=o.kademe||{},kr=o.kripto||{},pd=o.plana_donus||{},R=o.risk;
   te.innerHTML=o.tarih?` <span data-tip="${esc('Plan '+tgun(o.tarih)+' akşamı hesaplandı (plan.js). Her akşam yenilenir; ay içinde alımı yazınca satır tamamlanır.')}">${esc(tgun(o.tarih))} akşamı</span>`:'';
   // amounts rest on an unpriced holding: '~' in front, the reason in the tip (plan_ozet.eksik, kademe.parca_eksik, bu_ay.eksik_ile)
   const eks=(o.eksik||[]).map(String),yak=eks.length||kd.parca_eksik||b.eksik_ile,yakT=yak?`Fiyatı olmayan varlık var${eks.length?': '+eks.join(', '):''}; tutar yaklaşık. `:'',tl=x=>(yak?'~':'')+'₺'+fmt(x);
-  const rows=[];
+  const rows=[],AL=[];
   // a metal line the evening plan still shows open, but whose AL records saved since the month start (same rule as plan.js:
   // metal trades of that metal, sum tutar_usd ≥ usd − max(2, 10 %)) already cover it: ticked now, plan.js confirms it tonight
   const metOf=s=>/^XAG/.test(s||'')?'XAG':s==='XPT'?'XPT':'XAU',isMet=i=>i&&(i.kova==='altin'||['XAU','XAUF','XAG','XAGF','XPT','TTA'].includes(i.sym));
-  const yerel=x=>{if(x.yapildi||poKova(x.kova)!=='altin'||!b.bas)return false;const m=x.sym||'XAU';
+  // VOO / BTC lines: what the records since the line's start already cover (same rule as plan.js, with the ABD fee), in dollars
+  const alinan=x=>{const k=poKova(x.kova);if(x.tip==='SAT'||!b.bas||!(k==='btc'||k==='spx'&&x.arac))return 0;const bas=k==='btc'&&/^kripto kademe/.test(x.not||'')&&kr.bas_tarih>b.bas?kr.bas_tarih:b.bas;
+    return Object.values(S.islem||{}).reduce((s,i)=>s+(i&&i.tip==='AL'&&i.tarih>=bas&&(i.kova===k||(k==='btc'?['BTC','ETH']:['VOO','QQQM']).includes(i.sym))?(+i.tutar_usd||0):0),0)};
+  const yerel=x=>{if(x.yapildi||!b.bas)return false;const u0=alinan(x);if(u0>0)return u0>=x.usd-Math.max(2,0.1*x.usd)-(poKova(x.kova)==='spx'?1.5:0);if(poKova(x.kova)!=='altin')return false;const m=x.sym||'XAU';
     const u=Object.values(S.islem||{}).reduce((s,i)=>s+(i&&i.tip==='AL'&&i.tarih>=b.bas&&isMet(i)&&metOf(i.sym)===m?(+i.tutar_usd||0):0),0);
     return u>=x.usd-Math.max(2,0.1*x.usd)};
   let nYerel=0;
@@ -905,7 +912,11 @@ function drawBuAy(planDisi){const el=$('#buayk-l'),te=$('#buayk-t');if(!el)retur
       const kt=`Metal eksiği ${tgun(kd.bas_tarih)} günü bir kez sabitlendi: toplam $${fmt(kd.toplam_usd)}. Her ay ¼'ü alınır, 4. ay kalanın hepsi. Bu ay $${fmt(kd.alinan_usd||0)} / $${fmt(kd.bu_ay_usd||0)} alındı; geriye $${fmt(kd.kalan_usd??kd.toplam_usd)} kaldı. Bu ayın bölüşümü: ${par||'—'}.`+(hz.length?` ${hz.map(m=>MET_AD[m]).join(', ')} kendi 60 günlük zirvesinin %10'dan fazla altında: bu ay 2 parça.`:'')+' Test (2007→, makas ve $ faizi dahil): toplu alıma göre ortalamada +0,9 puan; en kötü durum %−28,8 → %−26,7.';
       sub=`<span class="tl" data-tip="${esc(kt)}">Kademe ${kd.ay_no||1}/4 · kalan $${fmt(kd.kalan_usd??kd.toplam_usd)}</span>${hz.length?` · <span class="tl" data-tip="${esc(hz.map(m=>MET_AD[m]).join(', ')+' kendi 60 günlük zirvesinin %10\'dan fazla altında; kural o ay 2 parça alır.')}">zirveden %10+ aşağı → 2 parça</span>`:''}${kd.makas_uyari?` · <span class="tl warn" data-tip="Bankanın alış-satış farkı (makas) %5'i geçti. Hafta içi 10:00–17:00 arasında makas genelde daralır; o saatte al.">makas yüksek</span>`:''}`}
     const pre=met&&x.gram!=null&&x.tl?`${String(fmt(x.gram,2))} gram ${MET_AD[x.sym]||'altın'} ${fmt(x.tl/x.gram,0)} TL`:'';
-    rows.push(`<div class="td${x.yapildi?' done':''}"><i class="cb rz" data-k="${esc(k||'')}" data-h="${window.__rozet(met?(x.sym||'XAU'):btc?'BTC':k==='usd_faiz'?'USD':'VOO')}" aria-hidden="true"></i><div class="tx"><div class="tl1" data-tip="${esc(yakT+poTip(x)+(x.yerel?' Alım kaydı girildi; akşam 19:15 görevi kesinleştirir.':''))}">${what}${x.yapildi?' <span class="ok">✓</span>':''}</div>${sub?`<div class="tl2">${sub}</div>`:''}</div>${!x.yapildi&&pre?`<button type="button" class="btn ghost sm" data-yap="${esc(pre)}" data-tipact data-tip="Alımı yaptıysan: hızlı giriş kutusu bu satırla açılır. Gramı ve ödediğin gram fiyatını düzelt, sonra Çöz → Kaydet.">Yaptım</button>`:''}</div>`)});
+    // VOO / BTC: quantity at the last price and the dollar total; after a part buy only the rest
+    const sy=btc&&x.tip!=='SAT'?'BTC':k==='spx'?x.arac:null,al=x.yapildi?0:alinan(x),kal=Math.max(0,x.usd-al),mp=sy&&inB(mkt(sy),'USD'),preUsd=sy&&kal>0?`${sy} ${mp?String(fmt(kal/mp,btc?6:4))+' adet ':''}toplam ${fmt(kal,2)} USD`:'';
+    if(!x.yapildi&&(pre||preUsd))AL.push({ad:sy||ad.charAt(0).toUpperCase()+ad.slice(1),tut:sy?'$'+fmt(kal):tl(x.tl),yaz:preUsd||pre,usd:!!preUsd});
+    if(al>0)sub+=(sub?' · ':'')+`<span class="tl" data-tip="Bu satır için kaydettiğin alım. Planın en az %90'ı alınınca satır tamamlanır.">$${fmt(al)} alındı, $${fmt(kal)} kaldı</span>`;
+    rows.push(`<div class="td${x.yapildi?' done':''}"><i class="cb rz" data-k="${esc(k||'')}" data-h="${window.__rozet(met?(x.sym||'XAU'):btc?'BTC':k==='usd_faiz'?'USD':'VOO')}" aria-hidden="true"></i><div class="tx"><div class="tl1" data-tip="${esc(yakT+poTip(x)+(x.yerel?' Alım kaydı girildi; akşam 19:15 görevi kesinleştirir.':''))}">${what}${x.yapildi?' <span class="ok">✓</span>':''}</div>${sub?`<div class="tl2">${sub}</div>`:''}</div>${!x.yapildi&&preUsd?`<button type="button" class="btn ghost sm" data-yap="${esc(preUsd)}" data-yap-usd data-tipact data-tip="Alımı yaptıysan: hızlı giriş kutusu bu satırla açılır. Aldığın adedi ve ödediğin toplam doları düzelt, sonra Çöz → Kaydet.">Yaptım</button>`:''}${!x.yapildi&&pre?`<button type="button" class="btn ghost sm" data-yap="${esc(pre)}" data-tipact data-tip="Alımı yaptıysan: hızlı giriş kutusu bu satırla açılır. Gramı ve ödediğin gram fiyatını düzelt, sonra Çöz → Kaydet.">Yaptım</button>`:''}</div>`)});
   // 2 · pooled buys (ABD, gold): money waits in $ faiz until the threshold
   if(ab&&!L.some(x=>poKova(x.kova)==='spx'))rows.push(`<div class="td info"><i class="cb" aria-hidden="true"></i><div class="tx"><div class="tl1" data-tip="ABD hissesi için biriken para $ faiz hesabında bekler; eşiği geçince tek seferde VOO alınır (komisyon payı küçük kalsın).">ABD hisse: $${fmt(ab.esik)} birikince alınır <small>(şu an $${fmt(ab.usd)})</small></div></div></div>`);
   if(alb&&alb.esik)rows.push(`<div class="td info"><i class="cb" aria-hidden="true"></i><div class="tx"><div class="tl1" data-tip="Küçük altın alımları birikir; eşiği geçince tek seferde alınır (makas ve komisyon payı küçük kalsın).">Altın: $${fmt(alb.esik)} birikince alınır <small>(şu an $${fmt(alb.usd||0)})</small></div></div></div>`);
@@ -929,11 +940,12 @@ function drawBuAy(planDisi){const el=$('#buayk-l'),te=$('#buayk-t');if(!el)retur
   if(b.durum==='tamam'||(m&&n>=m))rows.unshift(`<div class="td done"><i class="cb" aria-hidden="true"></i><div class="tx"><div class="tl1">Bu ay tamam ✓</div></div></div>`);
   if(!L.length&&b.durum==='yeni_para_yok'&&!rows.length)rows.push(`<div class="td done"><i class="cb" aria-hidden="true"></i><div class="tx"><div class="tl1" data-tip="Bu ay için yeni para girilmedi ve bekleyen kademe yok.">Bu ay yapılacak bir şey yok · sonraki kontrol bu akşam 19:15</div></div></div>`);
   if(m)te.insertAdjacentHTML('beforeend',` <span class="pill ${n>=m?'good':'info'} bk-n" data-tip="Bu ayın plan satırlarından kaçı yapıldı. Alım ya da para yatırma kaydını girince tik düşer; aynı ay yeni öneri çıkmaz.">${n}/${m} yapıldı</span>`);
+  alinacakCiz(AL);
   el.innerHTML=rows.join('')||'<div class="td done"><i class="cb" aria-hidden="true"></i><div class="tx"><div class="tl1">Bu ay yapılacak bir şey yok · sonraki kontrol bu akşam 19:15</div></div></div>';
   // plan-dışı risk chips: short labels that wrap at 320 px, separators for screen readers and copied text
   if(rn)rn.innerHTML=R?[`<span class="rk" data-tip="${esc(`En büyük 2 varlığın (${(R.ilk2||[]).join(', ')}) servetteki payı.`+(R.tek30?` ${R.tek30.sym} tek başına %30 düşerse −$${fmt(Math.abs(R.tek30.usd))}.`:''))}">En büyük 2 varlık<i>: </i><b class="nw">%${fmt(R.ilk2_pay,0)}</b></span>`,`<span class="rk" data-tip="Değeri TL'ye bağlı varlıkların payı: TL nakit ve TL ile alınıp TL'de fiyatlanan hisseler (gram altın hariç).">TL'ye bağlı pay<i>: </i><b class="nw">%${fmt(R.tl_bagli_pay,0)}</b></span>`,`<span class="rk" data-tip="Dolar TL karşısında %25 yükselirse TL'ye bağlı varlıkların dolar değerindeki düşüş.">Dolar +%25 artarsa<i>: </i><b class="nw">−$${fmt(Math.abs(R.dolar25_usd||0))}</b></span>`].join('<span class="sr"> · </span>'):rn.dataset.def}
 document.addEventListener('click',e=>{const fr=e.target.closest('#frs');if(fr){if(!fr.classList.contains('ok')&&window.__refresh)window.__refresh();return}
-  const y=e.target.closest('[data-yap]');if(y){window.__prefill(y.dataset.yap,'Alım satırı kutuda: gramı ve ödediğin gram fiyatını düzelt, sonra Çöz → Kaydet.');return}
+  const y=e.target.closest('[data-yap]');if(y){window.__prefill(y.dataset.yap,'yapUsd' in y.dataset?'Alım satırı kutuda: adedi ve ödediğin toplam doları düzelt, sonra Çöz → Kaydet.':'Alım satırı kutuda: gramı ve ödediğin gram fiyatını düzelt, sonra Çöz → Kaydet.');return}
   const p=e.target.closest('[data-plan]');if(p){e.preventDefault();showTab('kurallar');const h=$('#plan-h');if(h)h.scrollIntoView({block:'start'});const i=$('#p-aylik');if(i)setTimeout(()=>i.focus({preventScroll:true}),300);return}
   const k=e.target.closest('[data-kova]');if(k){const id=k.dataset.kova;KOPEN.add(id);render();const r=document.querySelector(`#kova-tbl tr.kv[data-k="${id}"]`);if(r)r.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}});
 // kademe details for the expanded metal bucket row (the separate kademe card is folded into 'Bu ay yapılacaklar')
@@ -3681,6 +3693,7 @@ body:has(#ghk) #tipstrip{display:none}
 }
 </style>
 <style>
+#alinacak{margin:0 0 10px;font:600 13px var(--f-body);color:var(--ink-2)}#alinacak>div{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}#alinacak button{min-height:44px;padding:0 16px;border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);border-radius:999px;background:color-mix(in srgb,var(--accent) 10%,var(--surface-2));color:var(--ink);font:600 14px var(--f-body);cursor:pointer}
 .kel{display:none}.nsy>summary{cursor:pointer;font:600 13.5px var(--f-body);color:var(--ink-2);min-height:44px;display:flex;align-items:center}#form-ac{display:inline-flex;align-items:center;min-height:44px;font:600 13.5px var(--f-body)}
 @media (max-width:680px){
   #is-sh .top h2{font-size:21px}#is-sh .ti{flex:none}
