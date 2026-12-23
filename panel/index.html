@@ -686,7 +686,7 @@ ETH tamamını sattım 425 dolar"></textarea>
     </form>
     <ul class="hint rl" style="margin:10px 0 0;padding-left:18px">
       <li>Her ay gelen para önce hedefin altında kalan kovalara gider. Yılda bir (Ocak) dengeleme; ±5 puan sapmada yeni gelirle eksik kovaya alım.</li>
-      <li>Kripto kovası %5: BTC ⅔, ETH ⅓. Kova %8'i geçerse fazlasını sat, %3'ün altına inerse tamamla. Başka coin plan dışıdır.</li>
+      <li id="kural-btc">Kripto kovası %5: BTC ⅔, ETH ⅓. Kova %8'i geçerse fazlasını sat, %3'ün altına inerse tamamla. Başka coin plan dışıdır.</li>
       <li>Koruma kovaları (altın, S&amp;P, faiz) doğrudan dolarla alınır; TL'ye çevrilmez. Sistem kovası sinyal geldikçe TL'ye geçer, çıkışta dolara döner.</li>
       <li>XU100 ve TL mevduat yapısal olarak sıfır. TL mevduat sadece reel faiz çok yüksekken, faiz kovasının en fazla yarısı, kısa vade.</li>
       <li>Haberle, hisle, "bu sefer farklı" diye oran değişmez. Oran değişikliği sadece yılda bir, veriyle.</li>
@@ -695,7 +695,7 @@ ETH tamamını sattım 425 dolar"></textarea>
   <h2 id="plan-h">Aylık plan<span class="ti" data-tip="Ayda ne kadar yeni para koyabileceğin. Akşam görevi bu tutarı en büyük açıktan başlayarak kovalara böler (Bu ay kartı ve Kovalar 'Yapılacak'). Boş bırakırsan plan yalnız kademeli metal alımını gösterir."></span></h2>
   <div class="panel">
     <form class="f" id="plan-f">
-      <label><span class="tl" data-tip="Her ay yatırmayı düşündüğün yeni para, TL. Boş = bilinmiyor.">Aylık tutar ₺</span><input type="number" id="p-aylik" min="0" step="100" inputmode="numeric" placeholder="örn. 10000"></label>
+      <label><span class="tl" id="p-aylik-l" data-tip="Her ay yatırmayı düşündüğün yeni para, TL. Boş = bilinmiyor.">Aylık tutar ₺</span><input type="number" id="p-aylik" min="0" step="100" inputmode="numeric" placeholder="örn. 10000"></label>
       <label><span class="tl" data-tip="Paranın genelde ayın kaçında geldiği (1–28). Bilgi amaçlı.">Ayın günü</span><input type="number" id="p-gun" min="1" max="28" inputmode="numeric" placeholder="örn. 5"></label>
       <div class="row"><button class="btn ghost" type="submit">Kaydet</button><span class="msg" id="p-msg"></span></div>
     </form>
@@ -842,7 +842,9 @@ function effTarget(){const H={...S.hedef};if(!sysLive()){H.usd_faiz=(+H.usd_faiz
 // ---- monthly plan (WP-07, contract 7): bulut/plan.js writes ayarlar/plan_ozet every evening; the panel only shows it
 // a cost entered in TL/EUR without a purchase date was converted at the entry day's rate: mark it '~' (WP-08 #5)
 const kurTahmini=v=>!!v.maliyet_usd&&(v.maliyet_birim||v.birim||'USD')!=='USD'&&!v.maliyet_tarih;
-function planNow(){const o=S.planOzet,b=o&&o.bu_ay;return b&&b.ay===today().slice(0,7)&&Array.isArray(b.satirlar)?o:null}
+// one monthly buying plan (ayarlar/alim_plani, plan.js 'alim_plani'): while it is on, lines computed under the other plan are not shown
+const alimP=()=>S.alimPlani&&S.alimPlani.aktif===true&&+S.alimPlani.aylik_usd>0?S.alimPlani:null;
+function planNow(){const o=S.planOzet,b=o&&o.bu_ay;if(o&&!!alimP()!==!!o.alim_plani)return null;return b&&b.ay===today().slice(0,7)&&Array.isArray(b.satirlar)?o:null}
 const poKova=k=>({abd:'spx',kripto:'btc'})[k]||k,ddmm=d=>d?d.slice(8,10)+'.'+d.slice(5,7):'';
 const PO_AD={altin:'altın',spx:'ABD',usd_faiz:'$ faiz',btc:'kripto',sistem:'sistem'},MET_AD={XAU:'altın',XAG:'gümüş',XPT:'platin'};
 const poAd=x=>poKova(x.kova)==='altin'?(MET_AD[x.sym]||'altın'):poKova(x.kova)==='spx'?(x.arac||'ABD birikim'):PO_AD[poKova(x.kova)]||x.kova;
@@ -907,13 +909,18 @@ function drawBuAy(planDisi){const el=$('#buayk-l'),te=$('#buayk-t');if(!el)retur
   // 2 · pooled buys (ABD, gold): money waits in $ faiz until the threshold
   if(ab&&!L.some(x=>poKova(x.kova)==='spx'))rows.push(`<div class="td info"><i class="cb" aria-hidden="true"></i><div class="tx"><div class="tl1" data-tip="ABD hissesi için biriken para $ faiz hesabında bekler; eşiği geçince tek seferde VOO alınır (komisyon payı küçük kalsın).">ABD hisse: $${fmt(ab.esik)} birikince alınır <small>(şu an $${fmt(ab.usd)})</small></div></div></div>`);
   if(alb&&alb.esik)rows.push(`<div class="td info"><i class="cb" aria-hidden="true"></i><div class="tx"><div class="tl1" data-tip="Küçük altın alımları birikir; eşiği geçince tek seferde alınır (makas ve komisyon payı küçük kalsın).">Altın: $${fmt(alb.esik)} birikince alınır <small>(şu an $${fmt(alb.usd||0)})</small></div></div></div>`);
+  // 2b · the monthly plan itself, on top; its crypto kademe line must not promise the old quarterly rebalance
+  if(o.alim_plani){const H=effTarget();rows.forEach((r,i)=>{rows[i]=r.replace(/Sonra mart, haziran, eylül ve aralıkta pay %5[^.]*dengelenir\./,'Sonra kripto da aylık paradan sırası gelince pay alır; satış yapılmaz.')});
+    rows.unshift(`<div class="td info ap"><i class="cb" aria-hidden="true"></i><div class="tx"><div class="tl1" data-tip="Her ay bu kadar yeni para konur ve hedefinin en gerisindeki kovaya gider. Dengelemek için satış yapılmaz. Emir değil, bilgi.">Aylık plan · <b class="mono">$${fmt(o.alim_plani.aylik_usd)}</b> · satış yok</div><div class="tl2"><span class="tl" data-tip="Paranın hedef dağılımı, yüzde. Kovalar tablosundaki çizgiler de bunu gösterir.">ABD ${fmt(+H.spx,0)} · metal ${fmt(+H.altin,0)} · dolar ${fmt(+H.usd_faiz,0)} · kripto ${fmt(+H.btc,0)}</span></div></div></div>`)}
+  // 2c · single holdings: exit level or 'tut' (plan_ozet.pozisyon)
+  rows.push(...pozisyonRows(o));
   // 3 · cash the kademe lines need beyond the monthly money (bu_ay.eksik_tl)
   if(+b.eksik_tl>0)rows.push(`<div class="td warn"><i class="cb" aria-hidden="true"></i><div class="tx"><div class="tl1" data-tip="${esc(b.not||'Kademe satırları aylık tutarın üstüne çıkıyor; fark ayrıca gerekir.')}">Kademe için ek <b class="mono">₺${fmt(b.eksik_tl)}</b> gerekir${b.eksik_usd?` <small>($${fmt(b.eksik_usd)})</small>`:''}</div></div></div>`);
   // 4 · a kademe that plan.js could not fix (kademe.not, e.g. a missing price) is shown, not hidden
   if(kd.not&&kd.durum!=='aktif')rows.push(`<div class="td warn"><i class="cb" aria-hidden="true"></i><div class="tx"><div class="tl1" data-tip="${esc('Kademeli metal alımı bu ay hesaplanamadı: '+kd.not+'. Eksik fiyat gelince akşam görevi yeniden hesaplar; ↻ ile fiyatları çekebilirsin.')}">Kademe bekliyor · ${esc(String(kd.not).split('·')[0].trim())}</div></div></div>`);
   else if(kd.durum==='bitti'||kd.hedefte)rows.push(`<div class="td done"><i class="cb" aria-hidden="true"></i><div class="tx"><div class="tl1">${kd.hedefte?'Metal payı hedefte · kademe gerekmiyor':'Kademeli alım tamamlandı (4/4)'}</div></div></div>`);
   // 4b · crypto kademe finished: quarterly rebalance only (plan_ozet.kripto)
-  if(kr.durum==='bitti'&&!L.some(x=>poKova(x.kova)==='btc'))rows.push(`<div class="td done"><i class="cb" aria-hidden="true"></i><div class="tx"><div class="tl1" data-tip="${esc('4 aylık BTC kademesi bitti. Artık yalnız mart, haziran, eylül ve aralıkta kripto payı %5\'e dengelenir; diğer aylarda yeni para kriptoya gitmez.')}">Kripto kademesi tamamlandı · çeyrek sonu dengelenir</div></div></div>`);
+  if(kr.durum==='bitti'&&!o.alim_plani&&!L.some(x=>poKova(x.kova)==='btc'))rows.push(`<div class="td done"><i class="cb" aria-hidden="true"></i><div class="tx"><div class="tl1" data-tip="${esc('4 aylık BTC kademesi bitti. Artık yalnız mart, haziran, eylül ve aralıkta kripto payı %5\'e dengelenir; diğer aylarda yeni para kriptoya gitmez.')}">Kripto kademesi tamamlandı · çeyrek sonu dengelenir</div></div></div>`);
   // 5 · when plan dışı falls below the next threshold (needs the monthly amount)
   const pay=planDisi??pd.pay,th=[50,30,10].find(t=>pay>t),key={50:'p50_ay',30:'p30_ay',10:'p10_ay'}[th],ay=key?pd[key]:null;
   const l3tip=`Yalnız yeni parayla, satış yapmadan, bugünkü fiyatlarla: plan dışı %50'ye ${pd.p50_ay??'?'} ay, %30'a ${pd.p30_ay??'?'} ay, %10'a ${pd.p10_ay??'?'} ayda iner. Satarsan ne olacağı Kovalar › Plan dışı satırında.`;
@@ -935,9 +942,35 @@ function kademeHTML(){const o=planNow(),k=o&&o.kademe;if(!k)return '';
   return `<div class="kvl"><b>Kademe</b><span data-tip="${esc(`Metal eksiği ${tgun(k.bas_tarih)} günü $${fmt(k.toplam_usd)} olarak sabitlendi (alım yaptıkça bu rakam değişmez). Kalan = sabitlenen − o günden beri alınan. Her ay ¼'ü; 4. ay kalanın hepsi.`)}">${k.ay_no||1}/4 · bu ay $${fmt(k.alinan_usd||0)} / $${fmt(k.bu_ay_usd||0)} alındı · kalan $${fmt(k.kalan_usd??k.toplam_usd)} <small>(toplam $${fmt(k.toplam_usd)}, ${esc(tgun(k.bas_tarih))})</small></span></div>`}
 // crypto kademe / quarterly rebalance state for the expanded crypto bucket row (plan_ozet.kripto)
 function kriptoHTML(){const o=planNow(),k=o&&o.kripto;if(!k||k.durum==='yok')return k&&k.not?`<div class="kvl warn"><b>Kademe</b><span>${esc(k.not)}</span></div>`:'';
+  if(o.alim_plani)return k.durum==='bitti'?'':`<div class="kvl"><b>Kademe</b><span data-tip="BTC taksidi aylık paranın içinden ödenir. 4 ay bitince kripto da yeni paradan sırası gelince pay alır.">${k.ay_no||1}/4 · bu ay $${fmt(k.alinan_usd||0)} / $${fmt(k.bu_ay_usd||0)} · kalan $${fmt(k.kalan_usd??k.toplam_usd)}</span></div>`;
   if(k.durum==='bitti')return `<div class="kvl"><b>Kademe</b><span data-tip="${esc('4 aylık BTC kademesi bitti. Mart, haziran, eylül ve aralıkta pay %5\'e dengelenir.')}">Tamamlandı (4/4) · çeyrek sonu dengelenir</span></div>`;
   return `<div class="kvl"><b>Kademe</b><span data-tip="${esc(`Kripto eksiği ${tgun(k.bas_tarih)} günü $${fmt(k.toplam_usd)} olarak sabitlendi. Her ay ¼'ü BTC; 4. ay kalanın hepsi. Sonra çeyrek sonlarında %5'e dengelenir.`)}">${k.ay_no||1}/4 · bu ay $${fmt(k.alinan_usd||0)} / $${fmt(k.bu_ay_usd||0)} · kalan $${fmt(k.kalan_usd??k.toplam_usd)}</span></div>`}
-function drawKademe(){const el=$('#kademe-k');if(el)el.hidden=true}
+// single holdings (plan_ozet.pozisyon): a close under the exit level is a warning, the rest is one short row
+function pozisyonRows(o){const P=o.pozisyon;if(!Array.isArray(P)||!P.length)return [];const cur=b=>b==='TRY'?'₺':b==='EUR'?'€':'$',pr=(x,b)=>cur(b)+fmt(x,2),ad=d=>P.filter(p=>p.durum===d).map(p=>p.sym),
+    row=(c,t1,tip,t2)=>`<div class="td ${c} pz"><i class="cb" aria-hidden="true"></i><div class="tx"><div class="tl1" data-tip="${esc(tip)}">${t1}</div>${t2?`<div class="tl2">${t2}</div>`:''}</div></div>`;
+  const kural=`Kural: kapanış, alış maliyetinin %${fmt(o.pozisyon_pct,0)} altına inerse çık.`,tut=ad('tut'),yok=ad('maliyet_yok');
+  const out=P.filter(p=>p.durum==='stop_alti').map(p=>row('warn',`${esc(p.sym)} stopun altında · <b class="mono">${pr(p.stop,p.birim)}</b> <small>(bilgi)</small>`,`${kural} ${tgun(p.kapanis_tarihi)} kapanışı ${pr(p.kapanis,p.birim)}. Satışı sen yaparsın; bu bir emir değil.`));
+  const st=P.filter(p=>p.durum==='stop'||p.durum==='fiyat_yok'),tutH=tut.length?`<span class="tl" data-tip="Bu hisseler stop kuralının dışında: eldekiler kalır, yeni para gitmez.">${esc(tut.join(', '))}: kalır</span>`:'';
+  if(st.length||tut.length)out.push(row('info',st.length?st.map(p=>`${esc(p.sym)} tut · stop <b class="mono">${pr(p.stop,p.birim)}</b>`).join(', '):'Tek hisseler: kalır',`${kural} ${st.filter(p=>p.kapanis!=null).map(p=>`${p.sym}: ${tgun(p.kapanis_tarihi)} kapanışı ${pr(p.kapanis,p.birim)}.`).join(' ')}${yok.length?` ${yok.join(', ')}: alış maliyeti kayıtlı değil, stop hesaplanamadı.`:''} Yeni para tek hisselere gitmez.`,tutH));
+  return out}
+// guide texts that follow the monthly plan: crypto is bought as BTC only, nothing is sold to rebalance, kept holdings stay
+const METIN0={};
+function planMetin(){const on=!!alimP(),li=$('#kural-btc');if(!METIN0.btc){METIN0.btc=NEREDEN.btc;METIN0.kisa=NERE_KISA.btc;METIN0.diger=NEREDEN.diger;METIN0.digerK=NERE_KISA.diger;METIN0.li=li?li.innerHTML:''}
+  NEREDEN.btc=on?'<strong>Nereden:</strong> <b>Midas → Kripto</b>, yalnız BTC. Dengelemek için satış yok; pay aylık parayla tamamlanır. Panele: <code>31 dolar BTC aldım</code>.':METIN0.btc;
+  NERE_KISA.btc=on?'Midas → Kripto: yalnız BTC':METIN0.kisa;
+  NEREDEN.diger=on?'<strong>Plan dışı:</strong> buraya yeni para girmez. Stop kuralı ve kalan hisseler Bu ay yapılacaklar kartında yazar. Satarsan panele <code>TSLA 2 adet sattım 380</code> yaz.':METIN0.diger;
+  NERE_KISA.diger=on?'Yeni para girmez; stop kuralı Bu ay kartında':METIN0.digerK;
+  // the monthly amount form is in dollars while the plan is on
+  const l=$('#p-aylik-l'),i=$('#p-aylik');if(l&&i&&(on||METIN0.usd)){METIN0.usd=on;l.textContent=on?'Aylık tutar $':'Aylık tutar ₺';l.dataset.tip=on?'Her ay koyacağın yeni para, dolar. Akşam görevi bu tutarı hedefinin en gerisindeki kovaya yazar.':'Her ay yatırmayı düşündüğün yeni para, TL. Boş = bilinmiyor.';i.placeholder=on?'örn. 200':'örn. 10000';i.step=on?'any':'100';
+    queueMicrotask(()=>{if(alimP()&&document.activeElement!==i&&!$('#plan-f').classList.contains('kirli'))i.value=alimP().aylik_usd})}
+  if(li)li.innerHTML=on?`Kripto kovası %${fmt(+S.hedef.btc||0,0)}: yalnız BTC. Dengelemek için satış yok. Başka coin plan dışıdır.`:METIN0.li}
+document.addEventListener('submit',async e=>{if(e.target.id!=='plan-f'||!alimP())return;e.preventDefault();e.stopPropagation();
+  const f=e.target,sb=f.querySelector('button[type=submit]'),usd=NUM($('#p-aylik').value.trim()),g=$('#p-gun').value.trim(),gun=g===''?null:parseInt(g,10);if(sb.disabled)return;
+  if(!(usd>0&&isFinite(usd))){setMsg('#p-msg','Aylık dolar tutarını yaz.','err');return}if(gun!=null&&!(gun>=1&&gun<=28)){setMsg('#p-msg','Gün 1–28 olmalı.','err');return}
+  sb.disabled=true;const d={...S.alimPlani,aylik_usd:usd},P=S.plan||{};
+  try{await save('ayarlar/alim_plani',d);S.alimPlani=d;if((P.gun??null)!==gun){const pd={aylik_tl:P.aylik_tl??null,gun};await save('ayarlar/plan',pd);S.plan=pd}f.classList.remove('kirli');setMsg('#p-msg','Kaydedildi. Plan bu akşamki koşuda yenilenir.','ok')}
+  catch(err){setMsg('#p-msg','Yazılamadı: '+errTxt(err),'err')}finally{sb.disabled=false}},true);
+function drawKademe(){planMetin();const el=$('#kademe-k');if(el)el.hidden=true}
 // ---- sekmeler
 function showTab(t){if(!document.getElementById('tab-'+t)||t==='sapan')t='ozet';document.querySelectorAll('section.tab').forEach(s=>s.classList.toggle('on',s.id==='tab-'+t));document.querySelectorAll('nav button[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));try{localStorage.setItem('sp-tab',t)}catch(e){}window.__nav&&window.__nav()}
 // only the Servet tab buttons: the Sapan chip bar (#sp-chips) is a nav too, and showTab(undefined) used to hide every tab (empty screen)
@@ -1528,6 +1561,7 @@ async function start(){
   sub('aylik',s=>{S.ay={};s.docs.forEach(d=>S.ay[d.id]=d.data());cizim()});
   sub('gelen',s=>{S.gelen={};s.docs.forEach(d=>S.gelen[d.id]=d.data());cizim()});
   sub('alarmlar',s=>{S.alarm={};s.docs.forEach(d=>S.alarm[d.id]=d.data())});
+  db.doc('ayarlar/alim_plani').onSnapshot(d=>{S.alimPlani=d.exists?d.data():null;render()},e=>console.warn('ayarlar/alim_plani',e));
   db.doc('sapan/alarm').onSnapshot(d=>{S.alarmSon=d.exists?d.data():null},e=>console.warn('sapan/alarm',e));
   db.doc('ayarlar/kur').onSnapshot(d=>{if(d.exists)S.kur=d.data();cizim()});
   db.doc('ayarlar/hedef').onSnapshot(d=>{if(d.exists)S.hedef=d.data();cizim()});
